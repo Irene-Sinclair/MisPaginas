@@ -461,11 +461,20 @@
     </section>
   </main>
 
+<div id="musicGate" role="dialog" aria-modal="true" aria-label="Entrar con música" style="display:none;position:fixed;inset:0;background:rgba(10,13,30,.92);z-index:9999;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(18px)">
+  <div style="max-width:420px;width:100%;text-align:center;padding:36px 26px;border:1px solid rgba(216,178,110,.45);border-radius:30px;background:linear-gradient(145deg,#1e2444,#11152a);box-shadow:0 28px 65px rgba(0,0,0,.48)">
+    <div style="font-size:3rem;margin-bottom:12px">🎶 ✈️</div>
+    <h2 style="color:#f7d6e0;font-size:2.2rem;margin-bottom:12px">Bienvenidos a bordo</h2>
+    <p style="color:#eee2e6;line-height:1.65">Isa Airways tiene una canción especial para acompañarte en este viaje.</p>
+    <button id="startMusic" type="button" class="btn primary" style="width:100%;justify-content:center;margin-top:18px">♪ Entrar con música</button>
+    <button id="skipMusic" type="button" style="background:none;border:0;color:#d8b26e;margin-top:20px;padding:12px;cursor:pointer">Continuar sin música</button>
+  </div>
+</div>
   <div class="music-dock" aria-label="Música de la invitación">
     <button id="musicToggle" type="button" aria-label="Reproducir música">♫</button>
     <div><strong>Soundtrack de Isa</strong><small id="musicStatus">♪ Into the Sun · tocar para reproducir</small></div>
   </div>
-  <audio id="bgMusic" preload="none" loop playsinline src="https://drive.google.com/uc?export=download&amp;id=1szU_JIPl9B7arjYbU7HS7xVHrqOmUQ6x"></audio>
+  <audio id="bgMusic" autoplay preload="auto" loop playsinline src="https://drive.google.com/uc?export=download&amp;id=1szU_JIPl9B7arjYbU7HS7xVHrqOmUQ6x"></audio>
 
   <div class="modal" id="modal">
     <div class="modal-card">
@@ -569,6 +578,33 @@
     });
     const music=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicToggle'), musicStatus=document.getElementById('musicStatus');
     music.volume=.22;
+    // Intentar reproducción inmediata al entrar; los navegadores pueden bloquearla con sonido.
+    const musicGate=document.getElementById('musicGate');
+    let gateDismissed=false;
+    const showGate=()=>{if(!gateDismissed&&music.paused){musicGate.style.display='flex';}};
+    const hideGate=()=>{musicGate.style.display='none';gateDismissed=true;};
+    async function tryAutoMusic(){
+      if(!music.paused)return;
+      try{
+        await music.play();
+        musicBtn.textContent='Ⅱ';
+        musicStatus.textContent='♪ Into the Sun · reproduciendo';
+        hideGate();
+      }catch(err){
+        musicStatus.textContent='♪ Pulsa para activar el sonido';
+        showGate();
+      }
+    }
+    document.getElementById('startMusic').addEventListener('click',async()=>{
+      hideGate();
+      musicStatus.textContent='♪ Iniciando música...';
+      try{await music.play();musicBtn.textContent='Ⅱ';musicStatus.textContent='♪ Into the Sun · reproduciendo';}
+      catch(err){musicBtn.textContent='♫';musicStatus.textContent='No se pudo reproducir el audio desde Google Drive.';}
+    });
+    document.getElementById('skipMusic').addEventListener('click',hideGate);
+    document.addEventListener('DOMContentLoaded',tryAutoMusic,{once:true});
+    window.addEventListener('pageshow',tryAutoMusic,{once:true});
+    
     musicBtn.addEventListener('click',async ()=>{
       if(!music.paused){music.pause();musicBtn.textContent='♫';musicStatus.textContent='♪ Pausado';return;}
       musicStatus.textContent='♪ Conectando música...';
