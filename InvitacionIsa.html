@@ -1,127 +1,532 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11152a">
-<title>ISA AIRWAYS • Invitación a los 22</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#101426;--ink:#fdf5e9;--muted:#bdbbd0;--pink:#ff96bd;--gold:#e8be79;--cyan:#9dd5e8;--paper:#fff4e4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;background:radial-gradient(ellipse at 70% 0%,#3a2548 0,transparent 46%),radial-gradient(ellipse at 5% 100%,#183653,transparent 55%)}.star{position:absolute;width:3px;height:3px;border-radius:50%;background:white;opacity:.5;animation:twinkle 3s infinite alternate}.star:nth-child(3n){background:var(--pink)}@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}.wrap{position:relative;z-index:1;max-width:1080px;margin:auto;padding:0 22px}.nav{display:flex;align-items:center;justify-content:space-between;padding:30px 0}.logo{letter-spacing:.17em;font-weight:800;font-size:13px}.logo span{color:var(--pink)}.edition{border:1px solid #ffffff40;border-radius:999px;padding:8px 15px;color:#e8deeb;font-size:11px;letter-spacing:.12em}.hero{min-height:calc(100svh - 95px);display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:25px 0 65px}.tag{display:inline-flex;align-items:center;gap:10px;color:var(--gold);text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.25em}.tag:before{content:'';display:block;width:26px;height:1px;background:var(--gold)}h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(70px,11vw,150px);line-height:.92;margin:23px 0 15px;letter-spacing:-.065em;font-weight:600}h1 em{font-style:normal;background:linear-gradient(125deg,#fff,#ffb4ce);color:transparent;background-clip:text}.hero h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4vw,53px);line-height:1.1;margin:0;font-weight:500}.hero h2 strong{color:var(--pink)}.lead{font-size:16px;line-height:1.75;color:#d3ccdc;max-width:470px;margin:25px 0 30px}.actions{display:flex;gap:13px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border-radius:999px;padding:15px 23px;border:1px solid transparent;font-weight:800;font-size:13px;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-3px)}.primary{background:var(--pink);color:#241529;box-shadow:0 12px 36px #ff96bd40}.secondary{background:#ffffff0c;border-color:#ffffff55;color:white}.plane-side{position:relative;min-height:440px;display:grid;place-items:center}.orbit{position:absolute;width:min(91%,440px);aspect-ratio:1;border:1px dashed #f6d2df55;border-radius:50%;animation:spin 45s linear infinite}.orbit:nth-child(2){width:min(70%,335px);animation-direction:reverse;animation-duration:32s}.planet{width:min(80%,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 27% 24%,#d8e7e9,transparent 20%),radial-gradient(circle at 65% 65%,#2d7d91,transparent 24%),radial-gradient(circle at 49% 44%,#a8bed2,#356883 45%,#1c344d 80%);box-shadow:inset -38px -28px 60px #0c1d3aaa,0 0 75px #62b7c326;transform:rotate(-21deg);position:relative;overflow:hidden}.planet:after{content:'22';position:absolute;inset:0;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:clamp(130px,20vw,225px);color:#ffffffd4;text-shadow:0 8px 30px #142b4c}.flight{position:absolute;z-index:3;font-size:67px;top:9%;right:1%;transform:rotate(-22deg);animation:float 4s ease-in-out infinite}.stamp{position:absolute;z-index:3;bottom:10%;left:0;border:2px solid var(--pink);color:var(--pink);border-radius:100%;padding:20px 9px;transform:rotate(-16deg);font-weight:800;letter-spacing:.12em;font-size:14px;background:#111729a8}.spark{position:absolute;font-size:25px;color:var(--gold);animation:float 5s ease-in-out infinite}.spark.a{left:8%;top:13%}.spark.b{right:15%;bottom:12%;animation-delay:1.5s}@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-15px) rotate(-17deg)}}.strip{border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26;margin:0 calc(50% - 50vw);padding:17px 0;overflow:hidden;background:#ffffff0a}.marquee{width:max-content;white-space:nowrap;animation:marquee 26s linear infinite;font-weight:700;letter-spacing:.28em;color:#edcdb8;font-size:12px}.marquee b{color:var(--pink);padding:0 28px}@keyframes marquee{to{transform:translateX(-50%)}}.inv-section{padding:100px 0 115px;text-align:center}.kicker{letter-spacing:.22em;color:var(--gold);font-size:11px;text-transform:uppercase;font-weight:800}.section-head{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,58px);line-height:1.13;margin:15px auto 16px;font-weight:500}.section-lead{color:var(--muted);max-width:570px;margin:0 auto 45px;line-height:1.7}.ticket{max-width:750px;margin:auto;text-align:left;display:grid;grid-template-columns:1fr 186px;color:#332b32;filter:drop-shadow(0 22px 40px #0005);transform:rotate(-1.4deg);transition:transform .35s}.ticket:hover{transform:rotate(0deg) translateY(-5px)}.ticket-main,.ticket-side{background:var(--paper);padding:35px}.ticket-main{border-radius:22px 0 0 22px;position:relative}.ticket-main:after{content:'';position:absolute;right:-1px;top:0;bottom:0;border-right:2px dashed #c3aaae}.ticket-side{border-radius:0 22px 22px 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative}.ticket-side:before,.ticket-side:after{content:'';position:absolute;left:-12px;background:#14182b;border-radius:50%;width:24px;height:24px}.ticket-side:before{top:-12px}.ticket-side:after{bottom:-12px}.ticket-top{display:flex;justify-content:space-between;gap:15px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.19em;color:#805669}.ticket-top strong{font-family:Georgia,serif;font-size:24px;letter-spacing:-.05em;color:#633c58}.route{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:42px 0}.airport{font-size:clamp(42px,8vw,78px);letter-spacing:-.06em;line-height:1;font-weight:800;color:#522d4c}.airport small{display:block;font-size:10px;letter-spacing:.2em;color:#846b74;font-weight:700;margin-top:8px}.plane-line{flex:1;display:flex;align-items:center;gap:9px;color:#c17e91;font-size:26px}.plane-line:before,.plane-line:after{content:'';height:1px;flex:1;background:#d8aebb}.ticket-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid #dfc9c7;padding-top:21px}.ticket-meta span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#8a7181;font-weight:800;margin-bottom:8px}.ticket-meta strong{display:block;font-size:16px;color:#3d2a35}.side-age{font-family:'Playfair Display',serif;font-size:85px;line-height:1;color:#7f355b}.side-label{font-size:11px;letter-spacing:.15em;line-height:1.5;color:#6c5760;font-weight:800}.barcode{width:100%;height:66px;background:repeating-linear-gradient(to right,#4b3b46 0 2px,transparent 2px 5px,#4b3b46 5px 6px,transparent 6px 10px,#4b3b46 10px 14px,transparent 14px 17px);opacity:.85}.ticket-cta{margin-top:40px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:translateY(0)}.surprise{padding:0 0 85px;text-align:center}.passport{max-width:600px;margin:35px auto 0;background:#6b2c50;border:2px solid #c39475;border-radius:15px;padding:30px;box-shadow:14px 14px 0 #ffffff0b,inset 0 0 0 7px #772f56;transform:rotate(2deg);transition:transform .3s}.passport:hover{transform:rotate(0)}.passport-title{font-size:11px;letter-spacing:.29em;font-weight:800;color:#f0c7a0}.passport-symbol{font-size:85px;display:block;margin:10px 0 15px}.passport h3{font-family:'Playfair Display',serif;font-size:33px;font-weight:500;margin:0 0 8px}.passport p{line-height:1.65;color:#f2dce3;margin:0 0 24px}.stamp-btn{background:#f5cda5;border:0;border-radius:999px;padding:13px 21px;font-weight:800;color:#532744}.memory{max-height:0;overflow:hidden;transition:max-height .65s ease}.memory.open{max-height:480px}.memory-inner{margin:22px auto 5px;padding:22px;background:#ffffff11;border-radius:15px;color:#ffe9da;line-height:1.6}.confetti{position:fixed;z-index:99;pointer-events:none;top:-30px;width:9px;height:15px;animation:fall var(--dur,3s) linear forwards;left:var(--left);background:var(--col);transform:rotate(var(--rot))}@keyframes fall{to{transform:translate(var(--x),110vh) rotate(720deg);opacity:.1}}footer{border-top:1px solid #ffffff26;padding:29px;text-align:center;color:#ada7b8;font-size:12px;letter-spacing:.08em}.note{color:#c5afbe;font-size:12px;margin-top:17px}.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#060918c9;backdrop-filter:blur(8px)}.modal[hidden]{display:none}.modal-card{width:min(90vw,450px);border:1px solid #f0bdd1;background:linear-gradient(145deg,#40253d,#171b30);border-radius:24px;padding:35px;text-align:center;box-shadow:0 25px 80px #0008}.modal-card h2{font:500 36px 'Playfair Display',serif}.modal-card p{line-height:1.75;color:#e9dce4}.close{background:transparent;color:#fff;border:1px solid #ffffff77;padding:10px 24px;border-radius:999px}.count{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin:20px auto 45px}.count div{min-width:78px;border:1px solid #ffffff35;background:#ffffff0b;border-radius:14px;padding:13px}.count strong{display:block;font-size:24px;color:#fff}.count span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c6bbc9}.time-note{color:#cfc3d0;font-size:12px}.reduced *{animation-duration:.01ms!important;transition-duration:.01ms!important}@media(max-width:760px){.nav{padding:20px 0}.hero{grid-template-columns:1fr;min-height:initial;padding:65px 0 60px;text-align:center;gap:4px}.tag{justify-content:center}.lead{margin:22px auto 27px}.actions{justify-content:center}.plane-side{min-height:305px;max-width:400px;width:100%;margin:auto;order:-1}.planet{width:250px}.orbit{width:295px!important}.orbit:nth-child(2){width:235px!important}.flight{font-size:43px;top:9%;right:9%}.stamp{bottom:3%;left:4%;font-size:10px;padding:17px 8px}.inv-section{padding:75px 0 90px}.ticket{grid-template-columns:1fr;transform:none}.ticket-main{border-radius:20px 20px 0 0;padding:26px 22px}.ticket-side{border-radius:0 0 20px 20px;flex-direction:row;padding:20px 25px;gap:22px}.ticket-main:after{right:0;left:0;bottom:0;top:auto;border-right:0;border-bottom:2px dashed #c3aaae}.ticket-side:before{left:-12px;top:-12px}.ticket-side:after{left:auto;right:-12px;top:-12px;bottom:auto}.side-age{font-size:50px}.barcode{height:40px;max-width:100px}.route{margin:28px 0}.ticket-meta{gap:8px}.ticket-meta strong{font-size:13px}.ticket-meta span{font-size:9px}.airport{font-size:49px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}} 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11152a" />
+  <title>InvitacionIsa · ISA AIRWAYS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --night:#11152a;
+      --night-2:#1a2040;
+      --rose:#e8b7c7;
+      --rose-2:#f7d6e0;
+      --gold:#d8b26e;
+      --cream:#fff8f3;
+      --white:#ffffff;
+      --text:#f8f5f2;
+      --text-dark:#27233a;
+      --shadow:0 24px 60px rgba(4,8,22,.28);
+      --card:rgba(255,255,255,.08);
+      --stroke:rgba(255,255,255,.13);
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'DM Sans',system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 10% 0%, rgba(216,178,110,.14), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(232,183,199,.12), transparent 55%),
+        linear-gradient(180deg, #0e1326 0%, #171b34 40%, #151a2f 100%);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    .bg-orb,.bg-orb:before,.bg-orb:after{
+      position:fixed; inset:auto; pointer-events:none; z-index:-2; filter:blur(20px); opacity:.45;
+      animation:floaty 14s ease-in-out infinite alternate;
+    }
+    .bg-orb{width:22rem;height:22rem;border-radius:50%;background:radial-gradient(circle, rgba(232,183,199,.32), rgba(232,183,199,0));left:-5rem;top:12rem}
+    .bg-orb:before,.bg-orb:after{content:"";position:absolute;border-radius:50%}
+    .bg-orb:before{width:16rem;height:16rem;background:radial-gradient(circle, rgba(216,178,110,.3), rgba(216,178,110,0));left:70vw;top:18vh;animation-duration:18s}
+    .bg-orb:after{width:13rem;height:13rem;background:radial-gradient(circle, rgba(255,255,255,.16), rgba(255,255,255,0));left:30vw;top:70vh;animation-duration:20s}
+    .particles{position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden}
+    .particle{
+      position:absolute; width:6px; height:6px; border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.7) 0%, rgba(216,178,110,.35) 45%, transparent 75%);
+      animation:drift linear infinite;
+      opacity:.55;
+    }
+    @keyframes drift{from{transform:translateY(105vh) translateX(0) scale(.85)}to{transform:translateY(-15vh) translateX(18px) scale(1.15)}}
+    @keyframes floaty{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(20px,-24px,0) scale(1.06)}}
 
-/* Editorial motion system — mantiene intacta la paleta de ISA AIRWAYS */
-:root{--ease-editorial:cubic-bezier(.22,1,.36,1);--ease-elastic:cubic-bezier(.2,1.35,.35,1);--shadow-rose:0 28px 70px rgba(255,150,189,.16)}
-html{scroll-padding-top:24px}
-body{isolation:isolate}
-.sky{background:radial-gradient(ellipse at 70% 0%,#3a2548 0,transparent 46%),radial-gradient(ellipse at 5% 100%,#183653,transparent 55%);background-size:120% 120%;animation:skyBreath 22s ease-in-out infinite alternate}
-.sky:before,.sky:after{content:'';position:absolute;border-radius:50%;filter:blur(4px);pointer-events:none;animation:ambientDrift 16s ease-in-out infinite alternate}
-.sky:before{width:42vw;height:42vw;min-width:260px;min-height:260px;left:-14%;bottom:6%;background:radial-gradient(circle,#ff96bd15,transparent 72%)}
-.sky:after{width:34vw;height:34vw;min-width:240px;min-height:240px;right:-12%;top:5%;background:radial-gradient(circle,#9dd5e814,transparent 72%);animation-delay:-8s}
-@keyframes skyBreath{from{background-position:0% 0%}to{background-position:100% 100%}}
-@keyframes ambientDrift{from{transform:translate3d(-2%,2%,0) scale(.92);opacity:.55}to{transform:translate3d(8%,-6%,0) scale(1.13);opacity:1}}
-/* Visible de forma predeterminada: JS solo activa las entradas cuando hay observador */
-.motion-ready .reveal:not(.visible),.motion-ready .enter:not(.visible){opacity:0;transform:translate3d(0,30px,0) scale(.985);filter:blur(8px)}
-.reveal,.enter{opacity:1;filter:blur(0);transition:opacity .95s var(--ease-editorial),transform .95s var(--ease-editorial),filter .95s var(--ease-editorial);transition-delay:var(--stagger,0ms);will-change:opacity,transform,filter}
-.motion-ready .reveal.visible,.motion-ready .enter.visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-/* Se preserva la inclinación propia del boleto y del pasaporte */
-.ticket.reveal,.ticket.reveal.visible{transform:rotate(-1.4deg)}
-.motion-ready .ticket.reveal:not(.visible){transform:translateY(32px) rotate(-3deg) scale(.975)}
-.passport{transform:rotate(2deg);transition:transform .65s var(--ease-editorial),box-shadow .65s var(--ease-editorial)}
-/* Tarjetas y superficies con microinteracciones */
-.ticket,.passport,.detail-card,.count>div,.modal-card{transition:transform .65s var(--ease-editorial),box-shadow .65s var(--ease-editorial),background-color .65s var(--ease-editorial)}
-@media(hover:hover) and (pointer:fine){
- .ticket.reveal.visible:hover,.ticket:hover{transform:translateY(-8px) rotate(0deg) scale(1.02);filter:drop-shadow(0 28px 45px #ff96bd28)}
- .passport:hover{transform:translateY(-7px) rotate(0deg) scale(1.02);box-shadow:var(--shadow-rose),inset 0 0 0 7px #772f56}
- .detail-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:var(--shadow-rose)}
- .count>div:hover{transform:translateY(-4px) scale(1.02)}
-}
-/* Botones: barrido perlado + pulso de presión */
-.btn,.stamp-btn,.detail-trigger,.close{position:relative;isolation:isolate;overflow:hidden;transition:transform .55s var(--ease-elastic),box-shadow .5s var(--ease-editorial),background-color .5s var(--ease-editorial)}
-.btn:after,.stamp-btn:after,.detail-trigger:after,.close:after{content:'';position:absolute;inset:-50% auto -50% -65%;width:40%;transform:rotate(22deg) translateX(-280%);background:linear-gradient(90deg,transparent,#ffffff70,transparent);transition:transform .85s var(--ease-editorial);pointer-events:none;z-index:0}
-@media(hover:hover) and (pointer:fine){.btn:hover,.stamp-btn:hover,.detail-trigger:hover,.close:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 14px 35px #ff96bd36}.btn:hover:after,.stamp-btn:hover:after,.detail-trigger:hover:after,.close:hover:after{transform:rotate(22deg) translateX(700%)}}
-.btn:active,.stamp-btn:active,.detail-trigger:active,.close:active{transform:scale(.94)!important}
-.btn.popped,.stamp-btn.popped,.detail-trigger.popped,.close.popped{animation:popElastic .52s var(--ease-elastic)}
-@keyframes popElastic{0%{scale:1}38%{scale:.94}75%{scale:1.055}100%{scale:1}}
-/* Sección de información desplegable */
-.details-zone{padding:4px 0 96px;text-align:center}
-.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:780px;margin:30px auto 0;text-align:left}
-.detail-card{align-self:start;border:1px solid #ffffff30;background:linear-gradient(140deg,#ffffff13,#ffffff07);border-radius:22px;overflow:hidden;box-shadow:0 15px 40px #00000018}
-.detail-trigger{width:100%;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
-.detail-trigger:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
-.detail-trigger strong{font-size:15px}.detail-trigger small{display:block;margin-top:7px;color:var(--muted);font-size:12px;font-weight:500;line-height:1.45}
-.detail-chevron{color:var(--pink);font-size:24px;transition:transform .55s var(--ease-elastic)}
-.detail-card.open .detail-chevron{transform:rotate(45deg)}
-.detail-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s var(--ease-editorial),opacity .55s ease;opacity:0}
-.detail-card.open .detail-content{grid-template-rows:1fr;opacity:1}
-.detail-content>div{overflow:hidden;min-height:0}
-.detail-inner{padding:0 24px 24px;color:#ded3e1;font-size:13px;line-height:1.7}
-.detail-inner a{color:#ffd1de;text-decoration-underline-offset:4px}
-.detail-inner .small-action{display:inline-flex;margin-top:12px;padding:10px 14px;border-radius:999px;background:var(--pink);color:#241529;font-weight:700;text-decoration:none}
-.modal-card{animation:modalArrive .55s var(--ease-editorial) both}
-@keyframes modalArrive{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@media(max-width:660px){.detail-grid{grid-template-columns:1fr}.details-zone{padding-bottom:72px}.detail-trigger{min-height:82px}.ticket.reveal.visible:hover,.ticket:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sky,.sky:before,.sky:after{animation:none!important}.motion-ready .reveal:not(.visible),.motion-ready .enter:not(.visible){opacity:1;transform:none;filter:none}.ticket.reveal,.ticket.reveal.visible{transform:none}.btn:after,.stamp-btn:after,.detail-trigger:after,.close:after{display:none}}
+    .container{width:min(1120px, calc(100% - 28px)); margin:0 auto}
+    .nav{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter:blur(14px);
+      background:rgba(11,16,34,.42);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.86rem}
+    .brand-badge{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg, rgba(216,178,110,.34), rgba(232,183,199,.18));box-shadow:0 8px 22px rgba(0,0,0,.22)}
+    .mini-links{display:flex;gap:12px;flex-wrap:wrap}
+    .mini-links a{font-size:.92rem;color:rgba(255,255,255,.78)}
 
-</style>
+    .hero{padding:34px 0 50px;min-height:100vh;display:grid;align-items:center}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .92fr; gap:28px; align-items:center}
+    .hero-copy,.hero-media,.ticket,.memory-card,.accordion,.travel-track .photo-card,.quote,.count-card,.strip-card{
+      background:var(--card);border:1px solid var(--stroke);box-shadow:var(--shadow);backdrop-filter:blur(16px)
+    }
+    .hero-copy{border-radius:34px;padding:30px}
+    .eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-weight:700;font-size:.79rem;margin-bottom:14px}
+    h1,h2,h3{font-family:'Playfair Display',serif;margin:0}
+    h1{font-size:clamp(3rem, 8vw, 6rem);line-height:.92}
+    .lede{font-size:clamp(1.05rem, 2vw, 1.22rem);line-height:1.7;color:rgba(255,255,255,.84);margin:20px 0}
+    .hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 26px}
+    .pill{padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-weight:700}
+    .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      position:relative;isolation:isolate;overflow:hidden;cursor:pointer;
+      padding:14px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+      font-weight:800;display:inline-flex;align-items:center;gap:10px;
+      transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+      box-shadow:0 10px 24px rgba(0,0,0,.18)
+    }
+    .btn::before{
+      content:"";position:absolute;inset:-2px auto -2px -120%;width:50%;
+      background:linear-gradient(100deg, transparent 15%, rgba(255,255,255,.55) 50%, transparent 85%);
+      transform:skewX(-22deg);transition:left .8s var(--ease);z-index:-1
+    }
+    .btn:hover::before,.btn:focus-visible::before{left:135%}
+    .btn:hover,.btn:focus-visible{transform:translateY(-3px) scale(1.02); box-shadow:0 18px 38px rgba(216,178,110,.18)}
+    .btn:active{transform:translateY(1px) scale(.985)}
+    .btn.primary{background:linear-gradient(135deg, rgba(216,178,110,.95), rgba(232,183,199,.95));color:#281f28}
+    .btn.soft{background:rgba(255,255,255,.07)}
+    .hero-media{position:relative;overflow:hidden;border-radius:34px;min-height:610px;padding:12px}
+    .hero-stack{display:grid;grid-template-columns:1fr 145px;gap:12px;height:100%}
+    .hero-main,.hero-side{position:relative;border-radius:28px;overflow:hidden}
+    .hero-main img,.hero-side img{width:100%;height:100%;object-fit:cover}
+    .hero-main::after,.hero-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 55%, rgba(10,12,24,.5));pointer-events:none}
+    .sticker{position:absolute;right:22px;bottom:18px;background:rgba(17,21,42,.78);border:1px solid rgba(255,255,255,.18);padding:12px 14px;border-radius:18px;font-size:.95rem;box-shadow:0 12px 26px rgba(0,0,0,.26)}
+
+    section{padding:26px 0 70px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .section-head h2{font-size:clamp(2rem, 5vw, 3.2rem)}
+    .section-head p{max-width:620px;color:rgba(255,255,255,.78);line-height:1.7;margin:0}
+
+    .ticket{border-radius:28px;padding:22px;position:relative;overflow:hidden}
+    .ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:34px;height:34px;border-radius:50%;background:#151a2f;transform:translateY(-50%)}
+    .ticket:before{left:-17px}.ticket:after{right:-17px}
+    .ticket-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}
+    .ticket-title{font-size:1.4rem;color:var(--gold);font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+    .ticket-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .meta{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+    .meta span{display:block;color:rgba(255,255,255,.62);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+    .count-card{border-radius:24px;padding:18px}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+    .unit{padding:12px;border-radius:18px;background:rgba(255,255,255,.07);text-align:center}
+    .unit strong{display:block;font-size:1.35rem;color:var(--gold)}
+    .unit small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+
+    .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .strip-card{border-radius:26px;padding:10px;position:relative;overflow:hidden;min-height:270px;transition:transform .55s var(--ease), box-shadow .55s var(--ease), background .55s var(--ease)}
+    .strip-card:hover,.strip-card.is-active,.memory-card:hover,.accordion:hover,.photo-card:hover{transform:translateY(-6px) scale(1.02); box-shadow:0 28px 48px rgba(216,178,110,.16)}
+    .strip-card img{width:100%;height:190px;object-fit:cover;border-radius:18px}
+    .strip-body{padding:14px 4px 4px}
+    .strip-body h3{font-size:1.2rem;margin-bottom:8px}
+    .strip-body p{margin:0;color:rgba(255,255,255,.74);line-height:1.6;font-size:.95rem}
+
+    .memories{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .memory-card{border-radius:28px;padding:14px;display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:center;cursor:pointer;transition:transform .55s var(--ease), box-shadow .55s var(--ease)}
+    .memory-card img{height:180px;width:100%;object-fit:cover;border-radius:20px}
+    .memory-card .tag{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(216,178,110,.15);border:1px solid rgba(216,178,110,.2);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+    .memory-card p{color:rgba(255,255,255,.78);line-height:1.62;margin:.35rem 0 0}
+
+    .accordion-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .accordion{border-radius:24px;padding:18px 18px 20px;cursor:pointer;transition:transform .55s var(--ease), box-shadow .55s var(--ease), max-height .7s var(--ease);overflow:hidden;max-height:126px}
+    .accordion.open{max-height:280px}
+    .accordion-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+    .accordion h3{font-size:1.14rem}
+    .accordion p{color:rgba(255,255,255,.72);line-height:1.65}
+    .arrow{transition:transform .5s var(--ease);font-size:1.5rem;color:var(--gold)}
+    .accordion.open .arrow{transform:rotate(45deg)}
+
+    .travel-shell{position:relative;overflow:hidden;border-radius:30px}
+    .travel-track{display:flex;gap:14px;overflow:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+    .travel-track::-webkit-scrollbar{display:none}
+    .photo-card{position:relative;min-width:min(72vw,260px);border-radius:26px;padding:10px;background:var(--card);border:1px solid var(--stroke);transition:transform .55s var(--ease), box-shadow .55s var(--ease)}
+    .photo-card img{height:340px;width:100%;object-fit:cover;border-radius:18px}
+    .photo-card .caption{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(11,16,34,.62);backdrop-filter:blur(10px);padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14)}
+    .photo-card .caption strong{display:block;font-size:1rem}
+    .photo-card .caption span{font-size:.88rem;color:rgba(255,255,255,.76)}
+
+    .quote{border-radius:30px;padding:26px 28px;text-align:center;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.8;color:rgba(255,255,255,.92)}
+    .quote strong{color:var(--gold)}
+
+    .footer-cta{padding-bottom:86px}
+    .footer-card{border-radius:34px;padding:28px;background:linear-gradient(135deg, rgba(216,178,110,.18), rgba(232,183,199,.16));border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+    .footer-card p{color:rgba(255,255,255,.78);line-height:1.7}
+    .footer-card .cta-row{justify-content:flex-start}
+    .location-box{padding:18px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+
+    .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(4,8,22,.78);backdrop-filter:blur(8px);z-index:100;padding:16px}
+    .modal.open{display:grid}
+    .modal-card{max-width:min(920px,100%);max-height:90vh;background:rgba(18,23,44,.95);border:1px solid rgba(255,255,255,.12);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);display:grid;grid-template-columns:.95fr 1.05fr}
+    .modal-card img{width:100%;height:100%;object-fit:cover;min-height:380px}
+    .modal-copy{padding:24px;display:flex;flex-direction:column;gap:12px}
+    .modal-copy h3{font-size:2rem}
+    .modal-copy p{margin:0;color:rgba(255,255,255,.82);line-height:1.7}
+    .modal-close{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;background:rgba(255,255,255,.07);cursor:pointer}
+
+    .reveal{opacity:0; transform:translateY(36px); filter:blur(10px); transition:opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease)}
+    .reveal.in{opacity:1; transform:none; filter:none}
+    .stagger>*{transition-delay:calc(var(--i,0) * 110ms)}
+
+    @media (max-width: 960px){
+      .hero-grid,.ticket-grid,.footer-card{grid-template-columns:1fr}
+      .hero-media{min-height:420px}
+      .hero-stack{grid-template-columns:1fr 110px}
+      .strip,.memories,.accordion-wrap{grid-template-columns:1fr}
+      .memory-card{grid-template-columns:1fr}
+      .memory-card img{height:250px}
+      .modal-card{grid-template-columns:1fr;max-height:unset}
+      .modal-card img{max-height:44vh}
+    }
+    @media (max-width: 720px){
+      .nav-inner{padding:12px 0}
+      .mini-links{display:none}
+      .hero{padding-top:22px}
+      .hero-copy,.hero-media,.ticket,.footer-card,.quote{border-radius:26px}
+      .hero-stack{grid-template-columns:1fr 90px}
+      .ticket-meta,.countdown{grid-template-columns:repeat(2,1fr)}
+      .photo-card{min-width:82vw}
+      .memory-card,.accordion,.strip-card{border-radius:24px}
+      .footer-card .cta-row{flex-direction:column;align-items:flex-start}
+      .btn{width:100%;justify-content:center}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+      .reveal{opacity:1;transform:none;filter:none}
+    }
+  </style>
 </head>
-<body id="inicio">
-<div class="sky" id="sky" aria-hidden="true"></div>
-<div class="wrap"><nav class="nav"><div class="logo">✈ ISA <span>AIRWAYS</span></div><div class="edition">FLIGHT № 022 · 2026</div></nav>
-<main><section class="hero">
-<div><span class="tag">Estás oficialmente invitado/a</span><h1><em>ISA</em><span style="color:var(--pink)">.</span></h1><h2>Next stop: <strong>22</strong></h2><p class="lead">Después de tantos destinos, hay una celebración que no te podés perder. Preparate para una noche de recuerdos, risas y nuevas aventuras. ✨</p><div class="actions"><a href="#boleto" class="btn primary">✈ Abrir mi invitación</a><button class="btn secondary" id="surpriseTop" type="button">🎁 Una sorpresa</button></div></div>
-<div class="plane-side" aria-hidden="true"><div class="orbit"></div><div class="orbit"></div><div class="planet"></div><div class="flight">✈️</div><div class="stamp">NEXT<br>STOP<br>22</div><div class="spark a">✦</div><div class="spark b">✧</div></div>
-</section></main></div>
-<div class="strip" aria-hidden="true"><div class="marquee">BOARDING NOW <b>✦</b> NEXT STOP: 22 <b>✦</b> LET'S CELEBRATE ISA <b>✦</b> BOARDING NOW <b>✦</b> NEXT STOP: 22 <b>✦</b> LET'S CELEBRATE ISA <b>✦</b> </div></div>
-<div class="wrap"><section class="inv-section" id="boleto"><div class="reveal"><div class="kicker">Tu pase de abordar</div><h2 class="section-head">El destino es celebrar a Isa.</h2><p class="section-lead">Una noche especial merece su propio boleto. Guardá la fecha y acompañanos en esta nueva vuelta al sol.</p></div>
-<div class="ticket reveal" aria-label="Invitación: cumpleaños 22 de Isa, 4 de diciembre de 2026, 7 de la noche, Torre Ónix"><div class="ticket-main"><div class="ticket-top"><span>✈ ISA AIRWAYS</span><strong>BOARDING PASS</strong></div><div class="route"><div class="airport">ISA<small>22 AÑOS</small></div><div class="plane-line">✈</div><div class="airport">ONX<small>TORRE ÓNIX</small></div></div><div class="ticket-meta"><div><span>FECHA</span><strong>Vie. 04 DIC</strong></div><div><span>HORA</span><strong>7:00 p. m.</strong></div><div><span>DESTINO</span><strong>Torre Ónix</strong></div></div></div><div class="ticket-side"><div><div class="side-label">PASAJERA VIP</div><div class="side-age">22</div></div><div class="barcode" aria-hidden="true"></div><div class="side-label">ISA · 2026</div></div></div>
-<div class="ticket-cta reveal"><button type="button" class="btn primary" id="calendarBtn">📅 Guardar en calendario</button><button type="button" class="btn secondary" id="copyBtn">📋 Copiar detalles</button></div><p class="note">Viernes 4 de diciembre de 2026 · Torre Ónix · 7:00 p. m.</p>
-</section>
-<section class="surprise reveal" id="sorpresa"><div class="kicker">Un detalle más...</div><h2 class="section-head">El mejor viaje es compartirlo.</h2><p class="section-lead">Isa ha coleccionado recuerdos por el mundo. Esta vez el destino es una noche para crear uno nuevo juntos.</p><div class="passport"><div class="passport-title">PASAPORTE A LOS 22</div><span class="passport-symbol" aria-hidden="true">🌍</span><h3>La aventura continúa</h3><p>¿Listo/a para descubrir el mensaje oculto?</p><button class="stamp-btn" type="button" id="stampBtn" aria-expanded="false">✦ Sellar pasaporte</button><div class="memory" id="memory"><div class="memory-inner">💌 <strong>¡Nos encantará celebrar con vos!</strong><br>El próximo destino de Isa es una noche llena de alegría. Nos vemos el 4 de diciembre, a las 7:00 p. m., en Torre Ónix. ✨</div></div></div></section>
+<body>
+  <div class="bg-orb"></div>
+  <div class="particles" id="particles"></div>
 
-<section class="details-zone" id="detalles" aria-labelledby="detailsTitle">
-  <div class="kicker enter">Información para tu vuelo</div>
-  <h2 class="section-head enter" id="detailsTitle">Todo listo para despegar.</h2>
-  <p class="section-lead enter">Tocá las tarjetas para conocer los detalles de la celebración.</p>
-  <div class="detail-grid">
-    <article class="detail-card enter">
-      <button class="detail-trigger" type="button" aria-expanded="false" aria-controls="locationPanel"><span><strong>📍 Ubicación</strong><small>¿Dónde nos encontramos?</small></span><span class="detail-chevron" aria-hidden="true">＋</span></button>
-      <div class="detail-content" id="locationPanel"><div><div class="detail-inner">La celebración será en <strong>Torre Ónix</strong> el viernes 4 de diciembre a las 7:00 p. m.<br><a class="small-action" href="https://www.google.com/maps/search/?api=1&amp;query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener noreferrer">Ver en mapas ↗</a><br><small>Verificá la ubicación exacta antes de salir.</small></div></div></div>
-    </article>
-    <article class="detail-card enter">
-      <button class="detail-trigger" type="button" aria-expanded="false" aria-controls="flightPanel"><span><strong>✈ Tu pase de abordar</strong><small>Fecha, hora y destino</small></span><span class="detail-chevron" aria-hidden="true">＋</span></button>
-      <div class="detail-content" id="flightPanel"><div><div class="detail-inner">Vuelo <strong>022</strong> · Destino: celebrar a Isa.<br>📅 Viernes 4 de diciembre de 2026<br>🕖 7:00 p. m. (Honduras)<br>📍 Torre Ónix.<br><a href="#boleto">Volver a mi boleto ↑</a></div></div></div>
-    </article>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><div class="brand-badge">✈</div> ISA AIRWAYS</div>
+      <div class="mini-links">
+        <a href="#ticket">Pase de abordar</a>
+        <a href="#memories">Recuerdos</a>
+        <a href="#travel">Destinos</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">Next stop · 22 años</div>
+        <h1>Isa<br>está por despegar.</h1>
+        <p class="lede">Una invitación interactiva para celebrar a <strong>Isa</strong>: 22 años de amor, familia, viajes, música, aventuras y una nueva etapa llena de metas. Ahora, con sus fotografías reales, esta experiencia cuenta su historia de verdad.</p>
+        <div class="hero-stats stagger">
+          <div class="pill" style="--i:0">📅 Viernes 04 de diciembre</div>
+          <div class="pill" style="--i:1">🕖 7:00 p. m.</div>
+          <div class="pill" style="--i:2">📍 Torre Ónix</div>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary magnet" href="#ticket">Ver invitación</a>
+          <a class="btn soft magnet" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">Ver ubicación</a>
+        </div>
+      </div>
+      <div class="hero-media reveal" style="transition-delay:120ms">
+        <div class="hero-stack">
+          <div class="hero-main"><img src="hero_isa.svg" alt="Isa" loading="eager"><div class="sticker">✦ Boarding pass to celebration</div></div>
+          <div class="hero-side"><img src="hero_runway.svg" alt="Isa en evento" loading="eager"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="ticket">
+      <div class="container">
+        <div class="ticket reveal">
+          <div class="ticket-grid">
+            <div>
+              <div class="ticket-title">Pase de abordar</div>
+              <div class="ticket-meta">
+                <div class="meta"><span>Pasajera</span><strong>Isabel</strong></div>
+                <div class="meta"><span>Vuelo</span><strong>ISA-022</strong></div>
+                <div class="meta"><span>Puerta</span><strong>Torre Ónix</strong></div>
+                <div class="meta"><span>Embarque</span><strong>7:00 p. m.</strong></div>
+                <div class="meta"><span>Fecha</span><strong>04 · DIC · 2026</strong></div>
+                <div class="meta"><span>Destino</span><strong>Una noche inolvidable</strong></div>
+              </div>
+            </div>
+            <div class="count-card">
+              <div class="eyebrow" style="margin-bottom:6px">Cuenta regresiva</div>
+              <h3 style="font-size:1.5rem;margin-bottom:10px">Despegamos en:</h3>
+              <div class="countdown" id="countdown">
+                <div class="unit"><strong id="days">00</strong><small>días</small></div>
+                <div class="unit"><strong id="hours">00</strong><small>horas</small></div>
+                <div class="unit"><strong id="minutes">00</strong><small>min</small></div>
+                <div class="unit"><strong id="seconds">00</strong><small>seg</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Un vistazo a su historia</div>
+            <h2>Momentos que la hicieron Isa</h2>
+          </div>
+          <p>Seleccioné fotografías reales de los archivos que compartiste para que la invitación se sienta viva, íntima y especial: no solo invita, también emociona.</p>
+        </div>
+        <div class="strip stagger">
+          <article class="strip-card reveal gallery-trigger" data-title="El comienzo de todo" data-copy="El viaje comenzó con su llegada. Este recuerdo abre la ruta de una vida llena de amor y aventuras." data-img="birth.svg" style="--i:0">
+            <img src="birth.svg" alt="Isa nacimiento" loading="lazy">
+            <div class="strip-body"><h3>El inicio</h3><p>El primer recuerdo de un viaje que apenas comenzaba.</p></div>
+          </article>
+          <article class="strip-card reveal gallery-trigger" data-title="Risas en familia" data-copy="La alegría de Isa también se siente cuando está con quienes más ama. Esta foto lleva calidez y cercanía a la invitación." data-img="family_fun.svg" style="--i:1">
+            <img src="family_fun.svg" alt="Isa con familia" loading="lazy">
+            <div class="strip-body"><h3>Familia</h3><p>Risas, complicidad y recuerdos que siempre vuelven a casa.</p></div>
+          </article>
+          <article class="strip-card reveal gallery-trigger" data-title="Un orgullo compartido" data-copy="La graduación marca una nueva etapa. Era importante que la invitación también celebrara sus logros." data-img="graduation.svg" style="--i:2">
+            <img src="graduation.svg" alt="Isa graduación" loading="lazy">
+            <div class="strip-body"><h3>Logros</h3><p>Metas cumplidas y un futuro que sigue tomando altura.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Ruta de recuerdos</div>
+            <h2>Seis paradas memorables</h2>
+          </div>
+          <p>Cada tarjeta se puede tocar o hacer clic para verla mejor. Están diseñadas con microinteracciones suaves y una composición editorial para mantener el aire elegante de la invitación.</p>
+        </div>
+        <div class="memories stagger">
+          <article class="memory-card reveal gallery-trigger" data-title="Etapa profesional" data-copy="Isa también está construyendo su presente profesional. Esta imagen habla de crecimiento, relaciones y nuevos comienzos." data-img="work_team.svg" style="--i:0">
+            <img src="work_team.svg" alt="Isa con compañeros de trabajo" loading="lazy">
+            <div><span class="tag">Nuevo capítulo</span><h3>Trabajo y crecimiento</h3><p>Una invitación más personal también debía mostrar la etapa que vive hoy: madurez, metas y nuevos retos.</p></div>
+          </article>
+          <article class="memory-card reveal gallery-trigger" data-title="Aventura" data-copy="Porque Isa también se atreve. El rápel suma energía, valentía y ese toque de aventura que tanto la representa." data-img="adventure.svg" style="--i:1">
+            <img src="adventure.svg" alt="Isa haciendo rápel" loading="lazy">
+            <div><span class="tag">Explorar</span><h3>Espíritu aventurero</h3><p>Una de las fotos que más movimiento aporta al diseño. Ideal para que la página no se sienta estática.</p></div>
+          </article>
+          <article class="memory-card reveal gallery-trigger" data-title="Música y emoción" data-copy="Los conciertos son parte de su soundtrack. Esta toma aporta dinamismo y recuerda cuánto disfruta la música en vivo." data-img="concert.svg" style="--i:2">
+            <img src="concert.svg" alt="Isa en concierto" loading="lazy">
+            <div><span class="tag">Soundtrack</span><h3>Noches inolvidables</h3><p>Entre canciones, luces y emoción, también vive momentos que merecen ser celebrados.</p></div>
+          </article>
+          <article class="memory-card reveal gallery-trigger" data-title="Alemania" data-copy="Una fotografía que transmite calma y viaje. Refuerza el concepto de '22 años recorriendo el mundo'." data-img="travel_germany.svg" style="--i:3">
+            <img src="travel_germany.svg" alt="Isa en Alemania" loading="lazy">
+            <div><span class="tag">Destino</span><h3>Un mundo por recorrer</h3><p>Las memorias de viaje hacen que la invitación se sienta verdaderamente de Isa: personal, cosmopolita y especial.</p></div>
+          </article>
+          <article class="memory-card reveal gallery-trigger" data-title="Canadá" data-copy="Esta imagen aporta frescura y un paisaje icónico. Funciona perfecto dentro del bloque de destinos." data-img="travel_canada.svg" style="--i:4">
+            <img src="travel_canada.svg" alt="Isa en Canadá" loading="lazy">
+            <div><span class="tag">Destino</span><h3>Postales felices</h3><p>Las fotos de viaje ahora no solo se nombran: se viven dentro de la experiencia web.</p></div>
+          </article>
+          <article class="memory-card reveal gallery-trigger" data-title="Milan" data-copy="Un momento más editorial y elegante. Esta toma ayuda a conservar el tono femenino y sofisticado de toda la página." data-img="travel_milan.svg" style="--i:5">
+            <img src="travel_milan.svg" alt="Isa en Milan" loading="lazy">
+            <div><span class="tag">Estilo</span><h3>Elegancia en movimiento</h3><p>Ideal para equilibrar las fotos más emotivas con una presencia visual moderna y estilizada.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Detalles interactivos</div>
+            <h2>Información que se despliega</h2>
+          </div>
+          <p>Compacto al inicio, amplio al tocarlo. Así la invitación conserva armonía visual sin perder información útil.</p>
+        </div>
+        <div class="accordion-wrap stagger">
+          <article class="accordion reveal" style="--i:0">
+            <div class="accordion-top"><div><h3>Ubicación</h3><p>La celebración será en Torre Ónix, Tegucigalpa. Pulsa para abrir el mapa o guardar la referencia.</p></div><div class="arrow">＋</div></div>
+            <p><strong>Dirección referencial:</strong> Torre Ónix, Tegucigalpa, Honduras.<br><br><a class="btn soft magnet" style="margin-top:6px;width:auto" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">Abrir mapa</a></p>
+          </article>
+          <article class="accordion reveal" style="--i:1">
+            <div class="accordion-top"><div><h3>Concepto</h3><p>ISA AIRWAYS transforma la invitación en un viaje visual: pasaporte, boleto, destinos, recuerdos y una ruta de vida.</p></div><div class="arrow">＋</div></div>
+            <p>La paleta se mantuvo en tonos azul noche, rosa empolvado, dorado y crema; y ahora se reforzó con fotografías reales para volver la experiencia más cercana y memorable.</p>
+          </article>
+          <article class="accordion reveal" style="--i:2">
+            <div class="accordion-top"><div><h3>Qué cambió</h3><p>La página ya no es solo una invitación bonita: ahora tiene historia, emoción, interacción y un sello totalmente personal.</p></div><div class="arrow">＋</div></div>
+            <p>Integré fotos optimizadas para que carguen rápido en celular y añadí animaciones suaves, hover elegante, reveal al scroll y visuales con aire editorial de alto nivel.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="travel">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Destinos favoritos</div>
+            <h2>22 años recorriendo el mundo</h2>
+          </div>
+          <p>Además de las fotografías, conservé el concepto original de los destinos: la invitación sigue siendo un pasaporte visual por la historia de Isa.</p>
+        </div>
+        <div class="travel-shell reveal">
+          <div class="travel-track stagger">
+            <article class="photo-card gallery-trigger" data-title="Alemania" data-copy="Una de las paradas internacionales que mejor resumen el espíritu viajero de Isa." data-img="travel_germany.svg" style="--i:0"><img src="travel_germany.svg" alt="Alemania" loading="lazy"><div class="caption"><strong>Alemania</strong><span>Un viaje, una historia, un recuerdo.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="Canadá" data-copy="Postales naturales y momentos felices que elevan el concepto de la invitación." data-img="travel_canada.svg" style="--i:1"><img src="travel_canada.svg" alt="Canadá" loading="lazy"><div class="caption"><strong>Canadá</strong><span>Destinos que forman parte de su mapa personal.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="Milán" data-copy="Una toma más editorial para un viaje con mucho estilo." data-img="travel_milan.svg" style="--i:2"><img src="travel_milan.svg" alt="Milán" loading="lazy"><div class="caption"><strong>Milán</strong><span>Elegancia, moda y memoria.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="París en familia" data-copy="No solo se viaja en solitario: también se viaja con quienes amamos." data-img="family_paris.svg" style="--i:3"><img src="family_paris.svg" alt="París en familia" loading="lazy"><div class="caption"><strong>París</strong><span>Un viaje compartido en familia.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="Una noche especial" data-copy="Otra imagen elegante para equilibrar el moodboard de la página." data-img="family_evening.svg" style="--i:4"><img src="family_evening.svg" alt="Noche especial" loading="lazy"><div class="caption"><strong>Recuerdos especiales</strong><span>Historias que también merecen celebrarse.</span></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="quote reveal">“Cada fotografía es un boleto más en esta ruta de <strong>22 años</strong>. Y esta invitación no solo anuncia una fiesta: <strong>celebra una vida que ya está llena de historias bonitas</strong>.”</div>
+      </div>
+    </section>
+
+    <section class="footer-cta">
+      <div class="container">
+        <div class="footer-card reveal">
+          <div>
+            <div class="eyebrow">Último llamado</div>
+            <h2>Prepárate para abordar</h2>
+            <p>La nueva versión de <strong>InvitacionIsa</strong> quedó pensada para reemplazar la actual y lucirse tanto en escritorio como en celular. Conserva la esencia del diseño original, pero ahora con fotografías reales y una narrativa mucho más emotiva.</p>
+            <div class="cta-row">
+              <button class="btn primary magnet" id="copyBtn" type="button">Copiar detalles</button>
+              <button class="btn soft magnet" id="calendarBtn" type="button">Guardar en calendario</button>
+            </div>
+          </div>
+          <div class="location-box">
+            <h3 style="margin-bottom:8px">Resumen del evento</h3>
+            <p style="margin:0 0 12px;color:rgba(255,255,255,.8)"><strong>Isa · 22 años</strong><br>Viernes 04 de diciembre · 7:00 p. m.<br>Torre Ónix · Tegucigalpa</p>
+            <p style="margin:0;color:rgba(255,255,255,.66)">Comparte el enlace, desliza la galería y toca las tarjetas para explorar mejor cada momento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <img src="" alt="" id="modalImg">
+      <div class="modal-copy">
+        <button class="modal-close" id="closeModal" aria-label="Cerrar">✕</button>
+        <div class="eyebrow">Recuerdo destacado</div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+      </div>
+    </div>
   </div>
-</section>
-<div class="kicker" style="text-align:center">Cuenta regresiva para despegar</div><div class="count" id="countdown" aria-live="off"><div><strong id="days">--</strong><span>Días</span></div><div><strong id="hours">--</strong><span>Horas</span></div><div><strong id="minutes">--</strong><span>Minutos</span></div><div><strong id="seconds">--</strong><span>Segundos</span></div></div><p class="time-note" id="timeNote" style="text-align:center;margin-top:-31px;margin-bottom:60px">Horario de Honduras (UTC−6)</p>
-</div><footer>ISA AIRWAYS · NEXT STOP 22 ✦ HECHO CON AMOR</footer>
-<div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div style="font-size:45px">🎉</div><h2 id="modalTitle">¡Tu lugar está reservado en esta aventura!</h2><p>Viernes 4 de diciembre · 7:00 p. m.<br><strong>Torre Ónix</strong><br>¡Nos vemos para celebrar los 22 de Isa!</p><button class="close" type="button" id="closeModal">Cerrar</button></div></div>
-<script>
-'use strict';
-const sky=document.getElementById('sky');for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*4)+'s';sky.appendChild(s)}
-const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const motionNodes=[...document.querySelectorAll('.hero>div:first-child>* , .plane-side, .inv-section .reveal, .surprise.reveal, .details-zone .enter, .count, .time-note')];
-motionNodes.forEach((node,i)=>{node.classList.add('enter');node.style.setProperty('--stagger',(i%7)*95+'ms')});
-if(!prefersReduced&&'IntersectionObserver' in window){
- document.documentElement.classList.add('motion-ready');
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.10,rootMargin:'0px 0px -18px 0px'});
- document.querySelectorAll('.reveal,.enter').forEach((e,i)=>{if(!e.style.getPropertyValue('--stagger'))e.style.setProperty('--stagger',(i%5)*95+'ms');observer.observe(e)});
-}else document.querySelectorAll('.reveal,.enter').forEach(e=>e.classList.add('visible'));
-// Acordeones accesibles: un toque abre y otro cierra, también con teclado.
-document.querySelectorAll('.detail-trigger').forEach(trigger=>trigger.addEventListener('click',()=>{
- const card=trigger.closest('.detail-card'),opening=!card.classList.contains('open');
- card.classList.toggle('open',opening);trigger.setAttribute('aria-expanded',String(opening));
-}));
-// Animación elástica al pulsar con ratón o con el dedo.
-document.querySelectorAll('.btn,.stamp-btn,.detail-trigger,.close').forEach(btn=>btn.addEventListener('click',()=>{
- if(prefersReduced)return;btn.classList.remove('popped');void btn.offsetWidth;btn.classList.add('popped');
- btn.addEventListener('animationend',()=>btn.classList.remove('popped'),{once:true});
-}));
-function confetti(){if(prefersReduced)return;const colors=['#ff96bd','#e8be79','#9dd5e8','#ffffff','#aa90d7'];for(let i=0;i<100;i++){const c=document.createElement('span');c.className='confetti';c.style.setProperty('--left',Math.random()*100+'vw');c.style.setProperty('--x',(Math.random()*240-120)+'px');c.style.setProperty('--rot',(Math.random()*360)+'deg');c.style.setProperty('--col',colors[i%colors.length]);c.style.setProperty('--dur',(2.2+Math.random()*2.7)+'s');c.style.animationDelay=(Math.random()*.6)+'s';document.body.append(c);setTimeout(()=>c.remove(),5500)}}
-const modal=document.getElementById('modal');function showSurprise(){modal.hidden=false;confetti();document.getElementById('closeModal').focus()}function closeSurprise(){modal.hidden=true;document.getElementById('surpriseTop').focus()}document.getElementById('surpriseTop').addEventListener('click',showSurprise);document.getElementById('closeModal').addEventListener('click',closeSurprise);modal.addEventListener('click',e=>{if(e.target===modal)closeSurprise()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSurprise()});
-const stampBtn=document.getElementById('stampBtn'),memory=document.getElementById('memory');stampBtn.addEventListener('click',()=>{const open=!memory.classList.contains('open');memory.classList.toggle('open',open);stampBtn.setAttribute('aria-expanded',String(open));stampBtn.textContent=open?'✓ Pasaporte sellado':'✦ Sellar pasaporte';if(open)confetti()});
-const info='✈ ISA AIRWAYS — NEXT STOP: 22\n🎂 Cumpleaños 22 de Isa\n📅 Viernes 4 de diciembre de 2026\n🕖 7:00 p. m.\n📍 Torre Ónix';document.getElementById('copyBtn').addEventListener('click',async()=>{const b=document.getElementById('copyBtn');try{await navigator.clipboard.writeText(info);b.textContent='✓ ¡Detalles copiados!';setTimeout(()=>b.textContent='📋 Copiar detalles',2600)}catch{window.prompt('Copiá estos detalles:',info)}});
-function ics(s){return s.replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;').replace(/\n/g,'\\n')}
-document.getElementById('calendarBtn').addEventListener('click',()=>{const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ISA AIRWAYS//ES','BEGIN:VEVENT','UID:isa22-20261204@example.invalid','DTSTAMP:20261127T000000Z','DTSTART:20261205T010000Z','DTEND:20261205T030000Z','SUMMARY:'+ics('Cumpleaños 22 de Isa'),'LOCATION:'+ics('Torre Ónix, Honduras'),'DESCRIPTION:'+ics('ISA AIRWAYS — Next stop: 22. Invitación a celebrar.'),'END:VEVENT','END:VCALENDAR'].join('\r\n');const blob=new Blob([content],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Cumpleanos_22_Isa.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
-function countdown(){const now=Date.now(),target=Date.parse('2026-12-05T01:00:00Z'),remaining=Math.max(0,target-now);const d=Math.floor(remaining/86400000),h=Math.floor(remaining/3600000)%24,m=Math.floor(remaining/60000)%60,s=Math.floor(remaining/1000)%60;[['days',d],['hours',h],['minutes',m],['seconds',s]].forEach(([id,v])=>document.getElementById(id).textContent=String(v).padStart(2,'0'));if(remaining===0)document.getElementById('timeNote').textContent='✦ ¡Llegó el día de celebrar a Isa! ✦'}countdown();setInterval(countdown,1000);
-</script>
-</body></html>
+
+  <script>
+    const $$ = (s,ctx=document)=>[...ctx.querySelectorAll(s)];
+    const revealEls = $$('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); obs.unobserve(e.target)}})
+    },{threshold:.14, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(el=>obs.observe(el));
+
+    $$('.accordion').forEach(card=>{
+      const toggle=()=>card.classList.toggle('open');
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', e=>{if(e.key==='Enter' || e.key===' '){e.preventDefault();toggle();}});
+      card.tabIndex = 0;
+    });
+
+    const modal=document.getElementById('modal');
+    const modalImg=document.getElementById('modalImg');
+    const modalTitle=document.getElementById('modalTitle');
+    const modalText=document.getElementById('modalText');
+    $$('.gallery-trigger').forEach(card=>{
+      const open = ()=>{
+        modalImg.src = card.dataset.img;
+        modalImg.alt = card.dataset.title || 'Fotografía';
+        modalTitle.textContent = card.dataset.title || 'Recuerdo';
+        modalText.textContent = card.dataset.copy || '';
+        modal.classList.add('open');
+        document.body.style.overflow='hidden';
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', e=>{if(e.key==='Enter' || e.key===' '){e.preventDefault(); open();}});
+      card.tabIndex=0;
+    });
+    const closeModal=()=>{modal.classList.remove('open');document.body.style.overflow='';};
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', e=>{if(e.target===modal)closeModal()});
+    document.addEventListener('keydown', e=>{if(e.key==='Escape')closeModal()});
+
+    const endDate = new Date('2026-12-04T19:00:00-06:00').getTime();
+    const pad=n=>String(n).padStart(2,'0');
+    function tick(){
+      const now=Date.now();
+      const diff=Math.max(0,endDate-now);
+      const d=Math.floor(diff/86400000);
+      const h=Math.floor(diff%86400000/3600000);
+      const m=Math.floor(diff%3600000/60000);
+      const s=Math.floor(diff%60000/1000);
+      document.getElementById('days').textContent=pad(d);
+      document.getElementById('hours').textContent=pad(h);
+      document.getElementById('minutes').textContent=pad(m);
+      document.getElementById('seconds').textContent=pad(s);
+    }
+    tick(); setInterval(tick,1000);
+
+    document.getElementById('copyBtn').addEventListener('click', async ()=>{
+      const text = 'Isa · 22 años\nViernes 04 de diciembre · 7:00 p. m.\nTorre Ónix · Tegucigalpa';
+      try{await navigator.clipboard.writeText(text); pulse(document.getElementById('copyBtn'),'¡Copiado!');}
+      catch(e){alert(text)}
+    });
+
+    document.getElementById('calendarBtn').addEventListener('click', ()=>{
+      const title='Cumpleaños 22 de Isa';
+      const details='Celebración de cumpleaños de Isa en Torre Ónix.';
+      const location='Torre Ónix, Tegucigalpa, Honduras';
+      const start='20261205T010000Z';
+      const end='20261205T040000Z';
+      const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+      window.open(url,'_blank','noopener');
+    });
+
+    function pulse(btn,msg){
+      const old=btn.textContent; btn.textContent=msg; btn.animate([
+        {transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(.97)'},{transform:'scale(1)'}
+      ],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});
+      setTimeout(()=>btn.textContent=old,1400);
+    }
+
+    $$('.magnet').forEach(btn=>{
+      btn.addEventListener('pointermove', e=>{
+        const r=btn.getBoundingClientRect();
+        const x=(e.clientX-r.left-r.width/2)/18;
+        const y=(e.clientY-r.top-r.height/2)/18;
+        btn.style.transform=`translate(${x}px, ${y}px) scale(1.02)`;
+      });
+      btn.addEventListener('pointerleave', ()=>btn.style.transform='');
+      btn.addEventListener('click', ()=>pulse(btn, btn.textContent));
+    });
+
+    const particles=document.getElementById('particles');
+    for(let i=0;i<22;i++){
+      const p=document.createElement('span');
+      p.className='particle';
+      p.style.left=Math.random()*100+'vw';
+      p.style.top=Math.random()*100+'vh';
+      p.style.animationDuration=(12+Math.random()*16)+'s';
+      p.style.animationDelay=(-Math.random()*14)+'s';
+      p.style.transform=`scale(${.6+Math.random()})`;
+      particles.appendChild(p);
+    }
+  </script>
+</body>
+</html>
