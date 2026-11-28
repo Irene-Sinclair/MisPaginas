@@ -179,6 +179,29 @@
     .reveal.in{opacity:1; transform:none; filter:none}
     .stagger>*{transition-delay:calc(var(--i,0) * 110ms)}
 
+
+    /* Boarding pass: protagonista en el primer pantallazo */
+    .boarding-preview{margin:20px 0 22px;border-radius:22px;overflow:hidden;border:1px solid rgba(216,178,110,.55);background:linear-gradient(120deg,rgba(255,248,243,.97),rgba(246,216,226,.94));color:#252239;box-shadow:0 15px 40px rgba(0,0,0,.25);transition:transform .6s var(--ease), box-shadow .6s var(--ease)}
+    .boarding-preview:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 22px 48px rgba(216,178,110,.25)}
+    .boarding-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:#151a32;color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.22em}
+    .boarding-inner{display:grid;grid-template-columns:1fr auto;gap:12px;padding:17px 18px;align-items:center;background-image:repeating-linear-gradient(90deg, transparent 0 3px,rgba(216,178,110,.10) 4px 5px)}
+    .boarding-number{font:700 clamp(2.5rem,6vw,4.2rem)/1 'Playfair Display',serif;color:#5f344b}
+    .boarding-data{font-size:.82rem;line-height:1.6}
+    .boarding-data strong{font-size:1.1rem}
+    .boarding-code{width:42px;height:84px;border-left:2px dashed rgba(82,55,71,.32);padding-left:12px;display:flex;align-items:center;justify-content:center;font-size:.9rem;writing-mode:vertical-rl;letter-spacing:.16em;color:#78505d}
+    .confirm-box{margin-top:20px;border:1px solid rgba(216,178,110,.42);border-radius:22px;padding:20px;background:linear-gradient(135deg,rgba(216,178,110,.14),rgba(232,183,199,.13))}
+    .confirm-box label{font-size:.8rem;display:block;margin-bottom:9px;letter-spacing:.1em;text-transform:uppercase;color:#f3d8bc;font-weight:700}
+    .confirm-box input{width:100%;font:inherit;background:#fffdfb;color:#231f2e;border:1px solid rgba(216,178,110,.45);border-radius:14px;padding:14px 15px;margin-bottom:12px;outline-offset:3px}
+    .confirm-help{font-size:.78rem;line-height:1.6;color:rgba(255,255,255,.7);margin:12px 0 0}
+    .music-dock{position:fixed;z-index:55;bottom:16px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(340px,calc(100vw - 32px));padding:10px 13px;border-radius:20px;border:1px solid rgba(216,178,110,.3);background:rgba(17,21,42,.91);backdrop-filter:blur(18px);box-shadow:0 12px 35px rgba(0,0,0,.32)}
+    .music-dock button{width:43px;height:43px;flex:0 0 43px;border-radius:50%;background:linear-gradient(120deg,#e8b7c7,#d8b26e);border:0;color:#252239;font-size:1.15rem;cursor:pointer;transition:transform .35s var(--ease)}
+    .music-dock button:hover{transform:scale(1.1)}
+    .music-dock strong{font-size:.8rem;display:block}
+    .music-dock small{font-size:.7rem;color:rgba(255,255,255,.67);display:block;margin-top:2px}
+    .flight-stamp{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:999px;border:1px solid rgba(216,178,110,.4);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#f9e0b9}
+    #confirmStatus{min-height:20px;color:#f7dcb2;font-size:.83rem;margin-top:10px}
+    @media(max-width:560px){.boarding-inner{grid-template-columns:1fr auto}.boarding-code{font-size:.75rem}.music-dock{bottom:10px;right:10px;left:10px;max-width:none}}
+
     @media (max-width: 960px){
       .hero-grid,.ticket-grid,.footer-card{grid-template-columns:1fr}
       .hero-media{min-height:420px}
@@ -227,21 +250,28 @@
       <div class="hero-copy reveal">
         <div class="eyebrow">Next stop · 22 años</div>
         <h1>Isa<br>está por despegar.</h1>
-        <p class="lede">Una invitación interactiva para celebrar a <strong>Isa</strong>: 22 años de amor, familia, viajes, música, aventuras y una nueva etapa llena de metas. Ahora, con sus fotografías reales, esta experiencia cuenta su historia de verdad.</p>
+        <p class="lede">Pasaporte listo, corazón abierto y una nueva aventura por comenzar. <strong>Isa cumple 22</strong> y queremos que seas parte de este viaje inolvidable.</p>
+        <a href="#ticket" class="boarding-preview" aria-label="Ver boleto completo de la celebración" style="display:block">
+          <div class="boarding-head"><span>✈ ISA AIRWAYS</span><span>BOARDING PASS · VIP</span></div>
+          <div class="boarding-inner">
+            <div><span class="boarding-number">22</span><div class="boarding-data"><strong>ISA-022</strong> · Próximo destino: celebrar<br>04 DIC 2026 · 7:00 P. M. · TORRE ÓNIX</div></div>
+            <div class="boarding-code">ISA • VIP • 022</div>
+          </div>
+        </a>
         <div class="hero-stats stagger">
           <div class="pill" style="--i:0">📅 Viernes 04 de diciembre</div>
           <div class="pill" style="--i:1">🕖 7:00 p. m.</div>
           <div class="pill" style="--i:2">📍 Torre Ónix</div>
         </div>
         <div class="cta-row">
-          <a class="btn primary magnet" href="#ticket">Ver invitación</a>
+          <a class="btn primary magnet" href="#confirmacion">✦ Confirmar asistencia</a>
           <a class="btn soft magnet" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">Ver ubicación</a>
         </div>
       </div>
       <div class="hero-media reveal" style="transition-delay:120ms">
         <div class="hero-stack">
-          <div class="hero-main"><img src="hero_isa.svg" alt="Isa" loading="eager"><div class="sticker">✦ Boarding pass to celebration</div></div>
-          <div class="hero-side"><img src="hero_runway.svg" alt="Isa en evento" loading="eager"></div>
+          <div class="hero-main"><img src="hero_isa.jpg" alt="Isa" loading="eager"><div class="sticker">✦ Boarding pass to celebration</div></div>
+          <div class="hero-side"><img src="hero_runway.jpg" alt="Isa en evento" loading="eager"></div>
         </div>
       </div>
     </div>
@@ -253,15 +283,16 @@
         <div class="ticket reveal">
           <div class="ticket-grid">
             <div>
-              <div class="ticket-title">Pase de abordar</div>
+              <div class="ticket-title">✈ Pase de abordar · ISA AIRWAYS</div>
               <div class="ticket-meta">
-                <div class="meta"><span>Pasajera</span><strong>Isabel</strong></div>
+                <div class="meta"><span>Homenajeada</span><strong>Isa · 22 años</strong></div>
                 <div class="meta"><span>Vuelo</span><strong>ISA-022</strong></div>
                 <div class="meta"><span>Puerta</span><strong>Torre Ónix</strong></div>
                 <div class="meta"><span>Embarque</span><strong>7:00 p. m.</strong></div>
                 <div class="meta"><span>Fecha</span><strong>04 · DIC · 2026</strong></div>
                 <div class="meta"><span>Destino</span><strong>Una noche inolvidable</strong></div>
               </div>
+              <div style="margin-top:16px"><span class="flight-stamp">✦ Tu asiento está reservado en nuestros recuerdos</span></div>
             </div>
             <div class="count-card">
               <div class="eyebrow" style="margin-bottom:6px">Cuenta regresiva</div>
@@ -278,6 +309,19 @@
       </div>
     </section>
 
+    <section id="confirmacion">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="eyebrow">Check-in de invitados</div><h2>Confirma tu abordaje</h2></div><p>Una celebración es aún mejor contigo. Al confirmar se preparará tu pase para el calendario y tu mensaje de WhatsApp.</p></div>
+        <div class="confirm-box reveal">
+          <label for="guestName">Nombre del invitado</label>
+          <input type="text" id="guestName" placeholder="Escribe tu nombre" maxlength="75" autocomplete="name" required>
+          <div class="cta-row"><button class="btn primary" id="rsvpBtn" type="button">✓ Confirmar asistencia</button><a class="btn soft" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+          <p class="confirm-help">Al confirmar, se descargará una invitación de calendario (.ics) para añadir el evento y se abrirá WhatsApp al <strong>+504 3177-5286</strong> con tu mensaje listo. Debes aceptar el evento en tu calendario y pulsar Enviar en WhatsApp.</p>
+          <div id="confirmStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="container">
         <div class="section-head reveal">
@@ -285,19 +329,19 @@
             <div class="eyebrow">Un vistazo a su historia</div>
             <h2>Momentos que la hicieron Isa</h2>
           </div>
-          <p>Seleccioné fotografías reales de los archivos que compartiste para que la invitación se sienta viva, íntima y especial: no solo invita, también emociona.</p>
+          <p>Las fotografías de Isa cuentan una historia llena de cariño, nuevos comienzos y momentos para recordar.</p>
         </div>
         <div class="strip stagger">
-          <article class="strip-card reveal gallery-trigger" data-title="El comienzo de todo" data-copy="El viaje comenzó con su llegada. Este recuerdo abre la ruta de una vida llena de amor y aventuras." data-img="birth.svg" style="--i:0">
-            <img src="birth.svg" alt="Isa nacimiento" loading="lazy">
+          <article class="strip-card reveal gallery-trigger" data-title="El comienzo de todo" data-copy="El viaje comenzó con su llegada. Este recuerdo abre la ruta de una vida llena de amor y aventuras." data-img="birth.jpg" style="--i:0">
+            <img src="birth.jpg" alt="Isa nacimiento" loading="lazy">
             <div class="strip-body"><h3>El inicio</h3><p>El primer recuerdo de un viaje que apenas comenzaba.</p></div>
           </article>
-          <article class="strip-card reveal gallery-trigger" data-title="Risas en familia" data-copy="La alegría de Isa también se siente cuando está con quienes más ama. Esta foto lleva calidez y cercanía a la invitación." data-img="family_fun.svg" style="--i:1">
-            <img src="family_fun.svg" alt="Isa con familia" loading="lazy">
+          <article class="strip-card reveal gallery-trigger" data-title="Risas en familia" data-copy="La alegría de Isa también se siente cuando está con quienes más ama. Esta foto lleva calidez y cercanía a la invitación." data-img="family_fun.jpg" style="--i:1">
+            <img src="family_fun.jpg" alt="Isa con familia" loading="lazy">
             <div class="strip-body"><h3>Familia</h3><p>Risas, complicidad y recuerdos que siempre vuelven a casa.</p></div>
           </article>
-          <article class="strip-card reveal gallery-trigger" data-title="Un orgullo compartido" data-copy="La graduación marca una nueva etapa. Era importante que la invitación también celebrara sus logros." data-img="graduation.svg" style="--i:2">
-            <img src="graduation.svg" alt="Isa graduación" loading="lazy">
+          <article class="strip-card reveal gallery-trigger" data-title="Un orgullo compartido" data-copy="La graduación marca una nueva etapa. Era importante que la invitación también celebrara sus logros." data-img="graduation.jpg" style="--i:2">
+            <img src="graduation.jpg" alt="Isa graduación" loading="lazy">
             <div class="strip-body"><h3>Logros</h3><p>Metas cumplidas y un futuro que sigue tomando altura.</p></div>
           </article>
         </div>
@@ -311,31 +355,31 @@
             <div class="eyebrow">Ruta de recuerdos</div>
             <h2>Seis paradas memorables</h2>
           </div>
-          <p>Cada tarjeta se puede tocar o hacer clic para verla mejor. Están diseñadas con microinteracciones suaves y una composición editorial para mantener el aire elegante de la invitación.</p>
+          <p>Toca cualquier fotografía y acompáñanos a revivir algunos momentos que hacen este cumpleaños tan especial.</p>
         </div>
         <div class="memories stagger">
-          <article class="memory-card reveal gallery-trigger" data-title="Etapa profesional" data-copy="Isa también está construyendo su presente profesional. Esta imagen habla de crecimiento, relaciones y nuevos comienzos." data-img="work_team.svg" style="--i:0">
-            <img src="work_team.svg" alt="Isa con compañeros de trabajo" loading="lazy">
+          <article class="memory-card reveal gallery-trigger" data-title="Etapa profesional" data-copy="Isa también está construyendo su presente profesional. Esta imagen habla de crecimiento, relaciones y nuevos comienzos." data-img="work_team.jpg" style="--i:0">
+            <img src="work_team.jpg" alt="Isa con compañeros de trabajo" loading="lazy">
             <div><span class="tag">Nuevo capítulo</span><h3>Trabajo y crecimiento</h3><p>Una invitación más personal también debía mostrar la etapa que vive hoy: madurez, metas y nuevos retos.</p></div>
           </article>
-          <article class="memory-card reveal gallery-trigger" data-title="Aventura" data-copy="Porque Isa también se atreve. El rápel suma energía, valentía y ese toque de aventura que tanto la representa." data-img="adventure.svg" style="--i:1">
-            <img src="adventure.svg" alt="Isa haciendo rápel" loading="lazy">
+          <article class="memory-card reveal gallery-trigger" data-title="Aventura" data-copy="Porque Isa también se atreve. El rápel suma energía, valentía y ese toque de aventura que tanto la representa." data-img="adventure.jpg" style="--i:1">
+            <img src="adventure.jpg" alt="Isa haciendo rápel" loading="lazy">
             <div><span class="tag">Explorar</span><h3>Espíritu aventurero</h3><p>Una de las fotos que más movimiento aporta al diseño. Ideal para que la página no se sienta estática.</p></div>
           </article>
-          <article class="memory-card reveal gallery-trigger" data-title="Música y emoción" data-copy="Los conciertos son parte de su soundtrack. Esta toma aporta dinamismo y recuerda cuánto disfruta la música en vivo." data-img="concert.svg" style="--i:2">
-            <img src="concert.svg" alt="Isa en concierto" loading="lazy">
+          <article class="memory-card reveal gallery-trigger" data-title="Música y emoción" data-copy="Los conciertos son parte de su soundtrack. Esta toma aporta dinamismo y recuerda cuánto disfruta la música en vivo." data-img="concert.jpg" style="--i:2">
+            <img src="concert.jpg" alt="Isa en concierto" loading="lazy">
             <div><span class="tag">Soundtrack</span><h3>Noches inolvidables</h3><p>Entre canciones, luces y emoción, también vive momentos que merecen ser celebrados.</p></div>
           </article>
-          <article class="memory-card reveal gallery-trigger" data-title="Alemania" data-copy="Una fotografía que transmite calma y viaje. Refuerza el concepto de '22 años recorriendo el mundo'." data-img="travel_germany.svg" style="--i:3">
-            <img src="travel_germany.svg" alt="Isa en Alemania" loading="lazy">
+          <article class="memory-card reveal gallery-trigger" data-title="Alemania" data-copy="Una fotografía que transmite calma y viaje. Refuerza el concepto de '22 años recorriendo el mundo'." data-img="travel_germany.jpg" style="--i:3">
+            <img src="travel_germany.jpg" alt="Isa en Alemania" loading="lazy">
             <div><span class="tag">Destino</span><h3>Un mundo por recorrer</h3><p>Las memorias de viaje hacen que la invitación se sienta verdaderamente de Isa: personal, cosmopolita y especial.</p></div>
           </article>
-          <article class="memory-card reveal gallery-trigger" data-title="Canadá" data-copy="Esta imagen aporta frescura y un paisaje icónico. Funciona perfecto dentro del bloque de destinos." data-img="travel_canada.svg" style="--i:4">
-            <img src="travel_canada.svg" alt="Isa en Canadá" loading="lazy">
+          <article class="memory-card reveal gallery-trigger" data-title="Canadá" data-copy="Esta imagen aporta frescura y un paisaje icónico. Funciona perfecto dentro del bloque de destinos." data-img="travel_canada.jpg" style="--i:4">
+            <img src="travel_canada.jpg" alt="Isa en Canadá" loading="lazy">
             <div><span class="tag">Destino</span><h3>Postales felices</h3><p>Las fotos de viaje ahora no solo se nombran: se viven dentro de la experiencia web.</p></div>
           </article>
-          <article class="memory-card reveal gallery-trigger" data-title="Milan" data-copy="Un momento más editorial y elegante. Esta toma ayuda a conservar el tono femenino y sofisticado de toda la página." data-img="travel_milan.svg" style="--i:5">
-            <img src="travel_milan.svg" alt="Isa en Milan" loading="lazy">
+          <article class="memory-card reveal gallery-trigger" data-title="Milan" data-copy="Un momento más editorial y elegante. Esta toma ayuda a conservar el tono femenino y sofisticado de toda la página." data-img="travel_milan.jpg" style="--i:5">
+            <img src="travel_milan.jpg" alt="Isa en Milan" loading="lazy">
             <div><span class="tag">Estilo</span><h3>Elegancia en movimiento</h3><p>Ideal para equilibrar las fotos más emotivas con una presencia visual moderna y estilizada.</p></div>
           </article>
         </div>
@@ -349,7 +393,7 @@
             <div class="eyebrow">Detalles interactivos</div>
             <h2>Información que se despliega</h2>
           </div>
-          <p>Compacto al inicio, amplio al tocarlo. Así la invitación conserva armonía visual sin perder información útil.</p>
+          <p>Aquí encontrarás los detalles para llegar preparado a la celebración.</p>
         </div>
         <div class="accordion-wrap stagger">
           <article class="accordion reveal" style="--i:0">
@@ -357,12 +401,12 @@
             <p><strong>Dirección referencial:</strong> Torre Ónix, Tegucigalpa, Honduras.<br><br><a class="btn soft magnet" style="margin-top:6px;width:auto" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">Abrir mapa</a></p>
           </article>
           <article class="accordion reveal" style="--i:1">
-            <div class="accordion-top"><div><h3>Concepto</h3><p>ISA AIRWAYS transforma la invitación en un viaje visual: pasaporte, boleto, destinos, recuerdos y una ruta de vida.</p></div><div class="arrow">＋</div></div>
-            <p>La paleta se mantuvo en tonos azul noche, rosa empolvado, dorado y crema; y ahora se reforzó con fotografías reales para volver la experiencia más cercana y memorable.</p>
+            <div class="accordion-top"><div><h3>Concepto</h3><p>Cada destino representa un recuerdo y cada nueva etapa, una aventura por compartir.</p></div><div class="arrow">＋</div></div>
+            <p>¡Nos vemos a bordo de este vuelo especial!</p>
           </article>
           <article class="accordion reveal" style="--i:2">
-            <div class="accordion-top"><div><h3>Qué cambió</h3><p>La página ya no es solo una invitación bonita: ahora tiene historia, emoción, interacción y un sello totalmente personal.</p></div><div class="arrow">＋</div></div>
-            <p>Integré fotos optimizadas para que carguen rápido en celular y añadí animaciones suaves, hover elegante, reveal al scroll y visuales con aire editorial de alto nivel.</p>
+            <div class="accordion-top"><div><h3>Qué cambió</h3><p>Una invitación que celebra recuerdos, viajes y nuevas aventuras.</p></div><div class="arrow">＋</div></div>
+            <p>Revive momentos hermosos con Isa antes de acompañarla a celebrar sus 22 años.</p>
           </article>
         </div>
       </div>
@@ -375,15 +419,15 @@
             <div class="eyebrow">Destinos favoritos</div>
             <h2>22 años recorriendo el mundo</h2>
           </div>
-          <p>Además de las fotografías, conservé el concepto original de los destinos: la invitación sigue siendo un pasaporte visual por la historia de Isa.</p>
+          <p>Un pasaporte lleno de experiencias y recuerdos en cada destino. ¡Y aún quedan muchos viajes por delante!</p>
         </div>
         <div class="travel-shell reveal">
           <div class="travel-track stagger">
-            <article class="photo-card gallery-trigger" data-title="Alemania" data-copy="Una de las paradas internacionales que mejor resumen el espíritu viajero de Isa." data-img="travel_germany.svg" style="--i:0"><img src="travel_germany.svg" alt="Alemania" loading="lazy"><div class="caption"><strong>Alemania</strong><span>Un viaje, una historia, un recuerdo.</span></div></article>
-            <article class="photo-card gallery-trigger" data-title="Canadá" data-copy="Postales naturales y momentos felices que elevan el concepto de la invitación." data-img="travel_canada.svg" style="--i:1"><img src="travel_canada.svg" alt="Canadá" loading="lazy"><div class="caption"><strong>Canadá</strong><span>Destinos que forman parte de su mapa personal.</span></div></article>
-            <article class="photo-card gallery-trigger" data-title="Milán" data-copy="Una toma más editorial para un viaje con mucho estilo." data-img="travel_milan.svg" style="--i:2"><img src="travel_milan.svg" alt="Milán" loading="lazy"><div class="caption"><strong>Milán</strong><span>Elegancia, moda y memoria.</span></div></article>
-            <article class="photo-card gallery-trigger" data-title="París en familia" data-copy="No solo se viaja en solitario: también se viaja con quienes amamos." data-img="family_paris.svg" style="--i:3"><img src="family_paris.svg" alt="París en familia" loading="lazy"><div class="caption"><strong>París</strong><span>Un viaje compartido en familia.</span></div></article>
-            <article class="photo-card gallery-trigger" data-title="Una noche especial" data-copy="Otra imagen elegante para equilibrar el moodboard de la página." data-img="family_evening.svg" style="--i:4"><img src="family_evening.svg" alt="Noche especial" loading="lazy"><div class="caption"><strong>Recuerdos especiales</strong><span>Historias que también merecen celebrarse.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="Alemania" data-copy="Una de las paradas internacionales que mejor resumen el espíritu viajero de Isa." data-img="travel_germany.jpg" style="--i:0"><img src="travel_germany.jpg" alt="Alemania" loading="lazy"><div class="caption"><strong>Alemania</strong><span>Un viaje, una historia, un recuerdo.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="Canadá" data-copy="Postales naturales y momentos felices que elevan el concepto de la invitación." data-img="travel_canada.jpg" style="--i:1"><img src="travel_canada.jpg" alt="Canadá" loading="lazy"><div class="caption"><strong>Canadá</strong><span>Destinos que forman parte de su mapa personal.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="Milán" data-copy="Una toma más editorial para un viaje con mucho estilo." data-img="travel_milan.jpg" style="--i:2"><img src="travel_milan.jpg" alt="Milán" loading="lazy"><div class="caption"><strong>Milán</strong><span>Elegancia, moda y memoria.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="París en familia" data-copy="No solo se viaja en solitario: también se viaja con quienes amamos." data-img="family_paris.jpg" style="--i:3"><img src="family_paris.jpg" alt="París en familia" loading="lazy"><div class="caption"><strong>París</strong><span>Un viaje compartido en familia.</span></div></article>
+            <article class="photo-card gallery-trigger" data-title="Una noche especial" data-copy="Otra imagen elegante para equilibrar el moodboard de la página." data-img="family_evening.jpg" style="--i:4"><img src="family_evening.jpg" alt="Noche especial" loading="lazy"><div class="caption"><strong>Recuerdos especiales</strong><span>Historias que también merecen celebrarse.</span></div></article>
           </div>
         </div>
       </div>
@@ -401,21 +445,27 @@
           <div>
             <div class="eyebrow">Último llamado</div>
             <h2>Prepárate para abordar</h2>
-            <p>La nueva versión de <strong>InvitacionIsa</strong> quedó pensada para reemplazar la actual y lucirse tanto en escritorio como en celular. Conserva la esencia del diseño original, pero ahora con fotografías reales y una narrativa mucho más emotiva.</p>
+            <p>Tu boleto está listo. Solo falta tu confirmación para que este viaje de cumpleaños sea todavía más especial. ¡Nos encantará verte allí!</p>
             <div class="cta-row">
-              <button class="btn primary magnet" id="copyBtn" type="button">Copiar detalles</button>
-              <button class="btn soft magnet" id="calendarBtn" type="button">Guardar en calendario</button>
+              <a class="btn primary magnet" href="#confirmacion">Confirmar asistencia</a>
+              <button class="btn soft magnet" id="calendarBtn" type="button">Agregar al calendario</button>
             </div>
           </div>
           <div class="location-box">
             <h3 style="margin-bottom:8px">Resumen del evento</h3>
             <p style="margin:0 0 12px;color:rgba(255,255,255,.8)"><strong>Isa · 22 años</strong><br>Viernes 04 de diciembre · 7:00 p. m.<br>Torre Ónix · Tegucigalpa</p>
-            <p style="margin:0;color:rgba(255,255,255,.66)">Comparte el enlace, desliza la galería y toca las tarjetas para explorar mejor cada momento.</p>
+            <p style="margin:0;color:rgba(255,255,255,.66)">Trae tus mejores deseos, muchas ganas de celebrar y el corazón listo para despegar.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="music-dock" aria-label="Música de la invitación">
+    <button id="musicToggle" type="button" aria-label="Reproducir música">♫</button>
+    <div><strong>Soundtrack de Isa</strong><small id="musicStatus">♪ Into the Sun · tocar para reproducir</small></div>
+  </div>
+  <audio id="bgMusic" preload="none" loop playsinline src="https://drive.google.com/uc?export=download&amp;id=1szU_JIPl9B7arjYbU7HS7xVHrqOmUQ6x"></audio>
 
   <div class="modal" id="modal">
     <div class="modal-card">
@@ -488,16 +538,44 @@
       catch(e){alert(text)}
     });
 
-    document.getElementById('calendarBtn').addEventListener('click', ()=>{
-      const title='Cumpleaños 22 de Isa';
-      const details='Celebración de cumpleaños de Isa en Torre Ónix.';
-      const location='Torre Ónix, Tegucigalpa, Honduras';
-      const start='20261205T010000Z';
-      const end='20261205T040000Z';
-      const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
-      window.open(url,'_blank','noopener');
+    const calendarTitle = 'Cumpleaños 22 de Isa';
+    const eventInfo = 'Viernes 04 de diciembre de 2026, 7:00 p. m. · Torre Ónix, Tegucigalpa, Honduras';
+    const icsText = [
+      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ISA AIRWAYS//InvitacionIsa//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+      'BEGIN:VEVENT','UID:isa22-20261204-1900@invitacionisa','DTSTAMP:20261128T000000Z',
+      'DTSTART:20261205T010000Z','DTEND:20261205T040000Z',
+      'SUMMARY:Cumpleaños 22 de Isa','LOCATION:Torre Ónix\, Tegucigalpa\, Honduras',
+      'DESCRIPTION:¡Celebramos los 22 de Isa! Viernes 04 de diciembre de 2026 a las 7:00 p. m.',
+      'END:VEVENT','END:VCALENDAR'
+    ].join('\r\n');
+    function downloadCalendar(){
+      const file = new Blob([icsText],{type:'text/calendar;charset=utf-8'});
+      const url = URL.createObjectURL(file);
+      const a=document.createElement('a'); a.href=url; a.download='Cumpleanos_22_Isa.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),15000);
+    }
+    document.getElementById('calendarBtn').addEventListener('click', downloadCalendar);
+    document.getElementById('rsvpBtn').addEventListener('click', ()=>{
+      const field=document.getElementById('guestName');
+      const name=field.value.trim();
+      if(!name){field.focus();field.reportValidity();return;}
+      const msg=`¡Hola! ✈️ Soy ${name}. Confirmo mi asistencia al cumpleaños 22 de Isa el viernes 4 de diciembre a las 7:00 p. m. en Torre Ónix. ¡Nos vemos! 🎉`;
+      const waUrl='https://wa.me/50431775286?text='+encodeURIComponent(msg);
+      downloadCalendar();
+      document.getElementById('confirmStatus').textContent='✓ Se preparó tu calendario. Ahora envía tu confirmación en WhatsApp.';
+      // La misma pestaña evita bloqueos del navegador y permite que el usuario pulse Enviar.
+      window.location.href=waUrl;
     });
-
+    const music=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicToggle'), musicStatus=document.getElementById('musicStatus');
+    music.volume=.22;
+    musicBtn.addEventListener('click',async ()=>{
+      if(!music.paused){music.pause();musicBtn.textContent='♫';musicStatus.textContent='♪ Pausado';return;}
+      musicStatus.textContent='♪ Conectando música...';
+      try{await music.play(); musicBtn.textContent='Ⅱ';musicStatus.textContent='♪ Into the Sun · reproduciendo';}
+      catch(e){musicBtn.textContent='♫';musicStatus.textContent='Audio no disponible. Revisa acceso en Drive.';}
+    });
+    music.addEventListener('error',()=>{musicBtn.textContent='♫';musicStatus.textContent='La pista necesita acceso público en Drive.';});
     function pulse(btn,msg){
       const old=btn.textContent; btn.textContent=msg; btn.animate([
         {transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(.97)'},{transform:'scale(1)'}
