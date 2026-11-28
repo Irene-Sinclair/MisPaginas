@@ -556,6 +556,7 @@ body{overflow-y:auto!important}
 </script>
   <script>
     const $ = (s,ctx=document)=>[...ctx.querySelectorAll(s)];
+    const $ = $;
     const revealEls = $('.reveal');
     const obs = new IntersectionObserver((entries)=>{
       entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); obs.unobserve(e.target)}})
