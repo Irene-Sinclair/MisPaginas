@@ -16,8 +16,8 @@ jobs:
       - name: Descargar fotos y HTML originales
         run: |
           python -m pip install --quiet gdown pillow
-          gdown --fuzzy 'https://drive.google.com/file/d/1HUUyVZYBUpV5SZz_MnN0nWCi5Qcg_iVD/view' -O /tmp/isa_origen.zip
-          gdown --fuzzy 'https://drive.google.com/file/d/1uJpLeNyc6hPCoVWiTyAATHkifQNuoohS/view' -O /tmp/isa_origen2.zip
+          gdown 'https://drive.google.com/file/d/1HUUyVZYBUpV5SZz_MnN0nWCi5Qcg_iVD/view' -O /tmp/isa_origen.zip
+          gdown 'https://drive.google.com/file/d/1uJpLeNyc6hPCoVWiTyAATHkifQNuoohS/view' -O /tmp/isa_origen2.zip
           python - <<'PY'
           import zipfile,io,os,re
           from PIL import Image,ImageOps
