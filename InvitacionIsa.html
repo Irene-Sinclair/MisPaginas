@@ -325,13 +325,18 @@ body{overflow-y:auto!important}
       <div class="hero-media reveal" style="transition-delay:120ms">
         <div class="hero-stack">
           <div class="hero-main" id="heroCarousel" aria-label="Carrusel de fotos de Isa, cambia cada dos segundos">
-<img class="hero-slide active" src="hero_isa.jpg" alt="Isa en un momento especial" fetchpriority="high">
-<img class="hero-slide" src="family_fun.jpg" alt="Isa y su familia" loading="lazy">
-<img class="hero-slide" src="travel_canada.jpg" alt="Isa viajando por Canadá" loading="lazy">
-<img class="hero-slide" src="adventure.jpg" alt="Isa haciendo rápel" loading="lazy">
-<img class="hero-slide" src="graduation.jpg" alt="Isa y su familia en graduación" loading="lazy">
-<img class="hero-slide" src="concert.jpg" alt="Isa disfrutando un concierto" loading="lazy">
+<img class="hero-slide active" src="birth.jpg" alt="Isa desde sus primeros días" fetchpriority="high">
+<img class="hero-slide" src="hero_isa.jpg" alt="Isa en un momento especial" loading="lazy">
+<img class="hero-slide" src="hero_runway.jpg" alt="Isa en una pasarela" loading="lazy">
+<img class="hero-slide" src="graduation.jpg" alt="Un logro de Isa" loading="lazy">
+<img class="hero-slide" src="family_fun.jpg" alt="Momentos en familia" loading="lazy">
+<img class="hero-slide" src="family_evening.jpg" alt="Recuerdos familiares" loading="lazy">
+<img class="hero-slide" src="work_team.jpg" alt="Isa con sus compañeros" loading="lazy">
+<img class="hero-slide" src="concert.jpg" alt="Isa en concierto" loading="lazy">
+<img class="hero-slide" src="adventure.jpg" alt="Isa en una aventura" loading="lazy">
+<img class="hero-slide" src="travel_canada.jpg" alt="Isa en Canadá" loading="lazy">
 <img class="hero-slide" src="travel_germany.jpg" alt="Isa en Alemania" loading="lazy">
+<img class="hero-slide" src="travel_milan.jpg" alt="Isa en Milán" loading="lazy">
 <img class="hero-slide" src="family_paris.jpg" alt="Isa y su familia en París" loading="lazy">
 <div class="hero-overlay"><span>ISA AIRWAYS ✦ 22</span></div>
 </div>
@@ -614,7 +619,7 @@ body{overflow-y:auto!important}
       document.getElementById('minutes').textContent=pad(m);
       document.getElementById('seconds').textContent=pad(s);
     }
-    tick(); setInterval(tick,1000);
+    tick();
 
     document.getElementById('copyBtn').addEventListener('click', async ()=>{
       const text = 'Isa · 22 años\nViernes 04 de diciembre · 7:00 p. m.\nTorre Ónix · Tegucigalpa';
@@ -644,9 +649,10 @@ body{overflow-y:auto!important}
       const field=document.getElementById('guestName');
       const name=field.value.trim();
       if(!name){event.preventDefault();field.focus();field.reportValidity();return;}
-      const msg=`¡Hola! ✈️ Soy ${name}. Confirmo mi asistencia al cumpleaños 22 de Isa el viernes 4 de diciembre a las 7:00 p. m. en Torre Ónix. ¡Nos vemos! 🎉`;
+      const msg=`¡Hola! 💗 Soy ${name}. Con mucho cariño confirmo que acompañaré a Isa en la celebración de sus 22 años. Qué alegría compartir este momento tan especial con la consentida de mamá y papá. ✈️🎂 Gracias por hacernos parte de un día tan bonito. ¡Nos vemos el 4 de diciembre en Torre Ónix! 🥰`;
       const waUrl='https://wa.me/50431775286?text='+encodeURIComponent(msg);
-      document.getElementById('rsvpBtn').href=waUrl;
+      event.preventDefault();
+      window.location.assign(waUrl);
       // La misma pestaña evita bloqueos del navegador y permite que el usuario pulse Enviar.
 
     });
