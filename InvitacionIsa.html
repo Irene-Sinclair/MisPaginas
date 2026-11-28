@@ -540,6 +540,17 @@ body{overflow-y:auto!important}
 
 <script>
 (function(){
+ const target=new Date('2026-12-04T19:00:00-06:00').getTime();
+ function refresh(){
+  const n=Math.max(0,target-Date.now());
+  const values={days:Math.floor(n/86400000),hours:Math.floor(n%86400000/3600000),minutes:Math.floor(n%3600000/60000),seconds:Math.floor(n%60000/1000)};
+  Object.keys(values).forEach(k=>{const el=document.getElementById(k);if(el)el.textContent=String(values[k]).padStart(2,'0')});
+ }
+ refresh();setInterval(refresh,1000);
+})();
+</script>
+<script>
+(function(){
   function initIsa(){
     const slides=Array.from(document.querySelectorAll('#heroCarousel .hero-slide'));
 
