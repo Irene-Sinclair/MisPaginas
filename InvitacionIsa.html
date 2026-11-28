@@ -252,6 +252,30 @@
 .hero-main .hero-slide{visibility:hidden}
 .hero-main .hero-slide.active{visibility:visible}
 </style>
+<style>
+.boarding-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 12%,#333052 0%,#11152a 54%,#090d1e 100%);overflow:auto;transition:opacity .48s ease,transform .48s ease}
+.boarding-gate.departing{opacity:0;transform:scale(1.045);pointer-events:none}
+.gate-ticket{width:min(480px,100%);background:#ffe6ed;color:#302238;border-radius:27px;overflow:hidden;box-shadow:0 30px 95px rgba(0,0,0,.48);border:1px solid #e6b5c7;animation:gateArrive .65s ease-out both}
+.gate-top{background:#24233e;color:#f9e4e9;display:flex;justify-content:space-between;gap:8px;padding:19px 22px;font-size:11px;font-weight:800;letter-spacing:.14em}
+.gate-body{padding:clamp(20px,5vw,32px);text-align:center}
+.gate-eyebrow{font-size:10px;letter-spacing:.22em;font-weight:800;color:#9a637a;margin-bottom:12px}
+.gate-heading{font-family:'Playfair Display',Georgia,serif;font-size:clamp(29px,6.5vw,41px);line-height:1.13;font-weight:700;margin-bottom:24px}
+.gate-heading em{font-style:normal;color:#a45378}
+.gate-route,.gate-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;padding:17px 0;border-top:1px dashed #ca9bad}
+.gate-details{grid-template-columns:repeat(3,1fr);gap:8px}
+.gate-route small,.gate-details small{display:block;color:#93677a;font-size:9px;font-weight:800;letter-spacing:.13em;margin-bottom:5px}
+.gate-route strong,.gate-details strong{font-size:clamp(11px,2.5vw,15px)}
+.gate-scanner{position:relative;overflow:hidden;height:79px;margin-top:5px;background:#fff9fa;border:1px solid #e8c4d0;border-radius:12px;display:grid;place-items:center}
+.gate-bars{font-family:monospace;font-size:clamp(22px,6vw,38px);font-weight:900;letter-spacing:-.22em;white-space:nowrap;transform:scaleY(1.45);color:#252039;max-width:95%;overflow:hidden}
+.gate-laser{position:absolute;top:0;bottom:0;width:3px;left:5%;background:#d94f83;box-shadow:0 0 11px 4px rgba(217,79,131,.55);animation:gateScan 2.2s ease-in-out infinite alternate}
+.gate-code{font-size:10px;letter-spacing:.16em;color:#9b7283;margin:12px 0 22px}
+.gate-board{width:100%;border:0;border-radius:18px;padding:18px 14px;background:linear-gradient(100deg,#ad5a80,#553955);color:white;font:800 15px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 12px 26px rgba(117,57,88,.28);display:flex;justify-content:center;gap:14px;align-items:center}
+.gate-board span{font-size:23px;line-height:15px}
+.gate-hint{margin-top:14px;color:#a27586;font-size:12px}
+@keyframes gateScan{from{left:4%}to{left:95%}}
+@keyframes gateArrive{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-height:710px){.boarding-gate{align-items:flex-start}.gate-body{padding:18px 24px}.gate-heading{margin-bottom:14px}.gate-route,.gate-details{padding:12px 0}.gate-scanner{height:55px}.gate-code{margin:9px 0 12px}}
+</style>
 </head>
 <body>
   <div class="bg-orb"></div>
@@ -462,13 +486,19 @@
       </div>
     </section>  </main>
 
-<div id="musicGate" role="dialog" aria-modal="true" aria-label="Abrir invitación" style="display:flex;position:fixed;inset:0;background:rgba(10,13,30,.92);z-index:9999;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(18px)">
-  <div style="max-width:420px;width:100%;text-align:center;padding:36px 26px;border:1px solid rgba(216,178,110,.45);border-radius:30px;background:linear-gradient(145deg,#1e2444,#11152a);box-shadow:0 28px 65px rgba(0,0,0,.48)">
-    <div style="font-size:3rem;margin-bottom:12px">🎶 ✈️</div>
-    <h2 style="color:#f7d6e0;font-size:2.2rem;margin-bottom:12px">Bienvenidos a bordo</h2>
-    <p style="color:#eee2e6;line-height:1.65">Un viaje por los recuerdos de Isa está por comenzar.</p>
-    <button id="startMusic" type="button" class="btn primary" style="width:100%;justify-content:center;margin-top:18px">✦ Abrir invitación con música</button>
-    <button id="skipMusic" type="button" style="background:none;border:0;color:#d8b26e;margin-top:20px;padding:12px;cursor:pointer">Continuar sin música</button>
+<div id="musicGate" class="boarding-gate" role="dialog" aria-modal="true" aria-label="Pase de abordar ISA Airways">
+  <div class="gate-ticket">
+    <div class="gate-top"><span>✈ ISA AIRWAYS</span><span>BOARDING PASS · VIP</span></div>
+    <div class="gate-body">
+      <div class="gate-eyebrow">UNA CELEBRACIÓN PARA RECORDAR</div>
+      <div class="gate-heading">Tu próximo destino:<br><em>los 22 de Isa</em></div>
+      <div class="gate-route"><div><small>PASAJERO</small><strong>Invitado especial</strong></div><div><small>VUELO</small><strong>ISA–022</strong></div></div>
+      <div class="gate-details"><div><small>FECHA</small><strong>04 DIC 2026</strong></div><div><small>HORA</small><strong>7:00 P. M.</strong></div><div><small>DESTINO</small><strong>TORRE ÓNIX</strong></div></div>
+      <div class="gate-scanner" aria-hidden="true"><div class="gate-bars">▌▍▌▌▍▌▍▍▌▌▍▌▍▌▌▍▌▍▍▌▍▌▌▍▌▌▍▌▍▌</div><div class="gate-laser"></div></div>
+      <div class="gate-code">ISA 022 · ACCESO ESPECIAL · 04.12.26</div>
+      <button id="startMusic" type="button" class="gate-board" onclick="window.isaBoardNow&&window.isaBoardNow()">✦ Escanear pase y abordar <span>→</span></button>
+      <div class="gate-hint">Tu aventura comienza aquí</div>
+    </div>
   </div>
 </div>
   <div class="music-dock" style="display:none" aria-hidden="true"><button id="musicToggle" type="button">♫</button><div><small id="musicStatus"></small></div></div>
@@ -486,8 +516,35 @@
     </div>
   </div>
 
+<script>
+(function(){
+  function initIsa(){
+    const slides=Array.from(document.querySelectorAll('#heroCarousel .hero-slide'));
+    const counter=document.getElementById('slideCounter');
+    if(slides.length>1){
+      let index=0;
+      slides.forEach((el,i)=>el.classList.toggle('active',i===0));
+      if(window.isaCarouselTimer)clearInterval(window.isaCarouselTimer);
+      window.isaCarouselTimer=setInterval(function(){
+        slides[index].classList.remove('active');
+        index=(index+1)%slides.length;
+        slides[index].classList.add('active');
+        if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+      },2000);
+    }
+  }
+  window.isaBoardNow=function(){
+    const gate=document.getElementById('musicGate');
+    if(gate){gate.classList.add('departing');setTimeout(()=>{gate.style.display='none';gate.remove();},520);}
+    document.body.style.overflow='';
+    const audio=document.getElementById('bgMusic');
+    if(audio){audio.volume=.65;const playPromise=audio.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>{});}
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initIsa,{once:true});else initIsa();
+})();
+</script>
   <script>
-    const $$ = (s,ctx=document)=>[...ctx.querySelectorAll(s)];
+    const $ = (s,ctx=document)=>[...ctx.querySelectorAll(s)];
     const revealEls = $$('.reveal');
     const obs = new IntersectionObserver((entries)=>{
       entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); obs.unobserve(e.target)}})
@@ -575,34 +632,11 @@
     });
     const music=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicToggle'), musicStatus=document.getElementById('musicStatus');
     music.volume=.65;
-    // Intentar reproducción inmediata al entrar; los navegadores pueden bloquearla con sonido.
+    // El acceso se gestiona por un controlador independiente para evitar bloqueos.
     const musicGate=document.getElementById('musicGate');
-    let gateDismissed=false;
-    const showGate=()=>{if(!gateDismissed&&music.paused){musicGate.style.display='flex';}};
-    const hideGate=()=>{musicGate.style.display='none';gateDismissed=true;};
-    async function tryAutoMusic(){
-      if(!music.paused)return;
-      try{
-        await music.play();
-        musicBtn.textContent='Ⅱ';
-        musicStatus.textContent='♪ Into the Sun · reproduciendo';
-        hideGate();
-      }catch(err){
-        musicStatus.textContent='♪ Pulsa para activar el sonido';
-        showGate();
-      }
-    }
-    document.getElementById('startMusic').addEventListener('click',async()=>{
-      hideGate();
-      musicStatus.textContent='♪ Iniciando música...';
-      try{await music.play();musicBtn.textContent='Ⅱ';musicStatus.textContent='♪ Into the Sun · reproduciendo';}
-      catch(err){musicBtn.textContent='♫';musicStatus.textContent='No se pudo reproducir el MP3. Comprueba que Into_the_Sun.mp3 esté en la misma carpeta.';}
-    });
-    document.getElementById('skipMusic').addEventListener('click',hideGate);
-    document.addEventListener('DOMContentLoaded',()=>{if(!gateDismissed)showGate();},{once:true});
-    window.addEventListener('pageshow',()=>{if(!gateDismissed)showGate();},{once:true});
-    
-    musicBtn.addEventListener('click',async ()=>{
+    const skipMusic=null;
+    const tryAutoMusic=()=>{};
+        musicBtn.addEventListener('click',async ()=>{
       if(!music.paused){music.pause();musicBtn.textContent='♫';musicStatus.textContent='♪ Pausado';return;}
       musicStatus.textContent='♪ Conectando música...';
       try{await music.play(); musicBtn.textContent='Ⅱ';musicStatus.textContent='♪ Into the Sun · reproduciendo';}
@@ -639,17 +673,6 @@
       particles.appendChild(p);
     }
 
-    // Carrusel automático cada 2 segundos. No depende de Drive ni de servicios externos.
-    const carouselSlides=Array.from(document.querySelectorAll('#heroCarousel .hero-slide'));
-    let activeSlide=0;
-    function showNextSlide(){
-      if(carouselSlides.length<2)return;
-      carouselSlides[activeSlide].classList.remove('active');
-      activeSlide=(activeSlide+1)%carouselSlides.length;
-      carouselSlides[activeSlide].classList.add('active');
-      document.getElementById('slideCounter').textContent=String(activeSlide+1).padStart(2,'0')+' / '+String(carouselSlides.length).padStart(2,'0');
-    }
-    if(carouselSlides.length>1){window.isaCarouselTimer=setInterval(showNextSlide,2000);}
   </script>
 </body>
 </html>
