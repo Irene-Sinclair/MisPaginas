@@ -282,6 +282,11 @@
 .hero,.hero-grid,.hero-copy,.hero-media,main{visibility:visible!important}
 body{overflow-y:auto!important}
 .boarding-gate.departing{visibility:hidden!important}
+.hero{display:grid!important;opacity:1!important;min-height:0!important;padding-top:24px!important}
+.hero-grid{display:grid!important;opacity:1!important}
+.hero-copy,.hero-media{display:block!important;opacity:1!important;transform:none!important;filter:none!important}
+.hero-main .hero-slide.active{opacity:1!important;visibility:visible!important}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr!important}.hero-media{min-height:470px!important}}
 </style></head>
 <body>
   <div class="bg-orb"></div>
@@ -542,7 +547,7 @@ body{overflow-y:auto!important}
   window.isaBoardNow=function(){
     const gate=document.getElementById('musicGate');
     if(gate){gate.style.display='none';gate.setAttribute('aria-hidden','true');gate.remove();}
-    document.body.style.overflow='auto';window.scrollTo({top:0,behavior:'instant'});
+    document.body.style.overflow='auto';document.documentElement.scrollTop=0;document.body.scrollTop=0;
     const audio=document.getElementById('bgMusic');
     if(audio){audio.volume=.65;const playPromise=audio.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>{});}
   };
@@ -551,7 +556,7 @@ body{overflow-y:auto!important}
 </script>
   <script>
     const $ = (s,ctx=document)=>[...ctx.querySelectorAll(s)];
-    const revealEls = $$('.reveal');
+    const revealEls = $('.reveal');
     const obs = new IntersectionObserver((entries)=>{
       entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); obs.unobserve(e.target)}})
     },{threshold:.14, rootMargin:'0px 0px -40px 0px'});
