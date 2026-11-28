@@ -291,6 +291,7 @@
 .pass-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:42px 0}
 .pass-count{max-width:720px;margin:0 auto;text-align:center}
 @media(max-width:750px){.hero{padding:40px 0 60px}.hero-grid{grid-template-columns:1fr}.hero-copy{text-align:left}.isa-word{font-size:clamp(5.3rem,20vw,8rem)}.hero-stack{max-width:460px;margin:auto}.boarding-pass{grid-template-columns:1fr}.pass-main{padding:25px 23px}.pass-head strong{font-size:1.25rem}.pass-route{margin:38px 0 28px}.pass-route strong{font-size:clamp(3.2rem,14vw,5rem)}.pass-plane{font-size:.65rem}.pass-stub{border-left:0;border-top:2px dashed #d4bfc1;flex-direction:row;padding:22px;align-items:center}.pass-age{font-size:3.5rem}.pass-barcode{height:52px;width:80px}.pass-fields strong{font-size:.92rem}.boarding-intro{margin-bottom:30px}}
+.confirm-box select{display:block;width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:#fdf6f8;color:#342239;font:inherit;margin:10px 0 6px}.menu-note{font-size:.88rem;opacity:.8;margin:0 0 18px}
 </style>
 <style>
 .boarding-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 12%,#333052 0%,#11152a 54%,#090d1e 100%);overflow:auto;transition:opacity .48s ease,transform .48s ease}
@@ -506,7 +507,7 @@ body{overflow-y:auto!important}
         <div class="confirm-box reveal" id="confirmar">
           <label for="guestName">Nombre del invitado</label>
           <input type="text" id="guestName" placeholder="Escribe tu nombre" maxlength="75" autocomplete="name" required>
-          <div class="cta-row"><a class="btn primary" id="rsvpBtn" href="https://wa.me/50431775286?text=Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Isa" target="_self">✓ Confirmar por WhatsApp</a><a class="btn soft" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+          <label for="menuChoice">Elige tu menú</label><select id="menuChoice" required aria-label="Selecciona tu menú"><option value="">Selecciona una opción</option><option value="Tacos del Hogar">🌮 Tacos del Hogar</option><option value="Yuca con chicharrón">🍽️ Yuca con chicharrón</option></select><p class="menu-note">Tu elección se incluirá en la confirmación.</p><div class="cta-row"><a class="btn primary" id="rsvpBtn" href="https://wa.me/50431775286?text=Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Isa" target="_self">✓ Confirmar por WhatsApp</a><a class="btn soft" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
           <p class="confirm-help">Tu confirmación se abrirá en WhatsApp. Solo tendrás que pulsar Enviar.</p>
           <div id="confirmStatus" role="status" aria-live="polite"></div>
         </div>
@@ -664,7 +665,9 @@ body{overflow-y:auto!important}
       const field=document.getElementById('guestName');
       const name=field.value.trim();
       if(!name){event.preventDefault();field.focus();field.reportValidity();return;}
-      const msg=`¡Hola! 💗 Soy ${name}. Con mucho cariño confirmo que acompañaré a Isa en la celebración de sus 22 años. Qué alegría compartir este momento tan especial con la consentida de mamá y papá. ✈️🎂 Gracias por hacernos parte de un día tan bonito. ¡Nos vemos el 4 de diciembre en Torre Ónix! 🥰`;
+      const menu=document.getElementById('menuChoice');
+      if(!menu.value){event.preventDefault();menu.focus();menu.reportValidity();return;}
+      const msg=`¡Hola! 💗 Soy ${name}. Con mucho cariño confirmo que acompañaré a Isa en la celebración de sus 22 años. Qué alegría compartir este momento tan especial con la consentida de mamá y papá. ✈️🎂 Gracias por hacernos parte de un día tan bonito. Mi elección de menú es: *${menu.value}*. ¡Nos vemos el 4 de diciembre en Torre Ónix! 🥰`;
       const waUrl='https://wa.me/50431775286?text='+encodeURIComponent(msg);
       event.preventDefault();
       window.location.assign(waUrl);
