@@ -276,7 +276,13 @@
 @keyframes gateArrive{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-height:710px){.boarding-gate{align-items:flex-start}.gate-body{padding:18px 24px}.gate-heading{margin-bottom:14px}.gate-route,.gate-details{padding:12px 0}.gate-scanner{height:55px}.gate-code{margin:9px 0 12px}}
 </style>
-</head>
+<style>
+/* Garantizar que el contenido siga visible incluso si falla una animación */
+.reveal{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+.hero,.hero-grid,.hero-copy,.hero-media,main{visibility:visible!important}
+body{overflow-y:auto!important}
+.boarding-gate.departing{visibility:hidden!important}
+</style></head>
 <body>
   <div class="bg-orb"></div>
   <div class="particles" id="particles"></div>
@@ -535,8 +541,8 @@
   }
   window.isaBoardNow=function(){
     const gate=document.getElementById('musicGate');
-    if(gate){gate.classList.add('departing');setTimeout(()=>{gate.style.display='none';gate.remove();},520);}
-    document.body.style.overflow='';
+    if(gate){gate.style.display='none';gate.setAttribute('aria-hidden','true');gate.remove();}
+    document.body.style.overflow='auto';window.scrollTo({top:0,behavior:'instant'});
     const audio=document.getElementById('bgMusic');
     if(audio){audio.volume=.65;const playPromise=audio.play();if(playPromise&&playPromise.catch)playPromise.catch(()=>{});}
   };
