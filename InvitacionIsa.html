@@ -140,8 +140,8 @@
     .memory-card p{color:rgba(255,255,255,.78);line-height:1.62;margin:.35rem 0 0}
 
     .accordion-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .accordion{border-radius:24px;padding:18px 18px 20px;cursor:pointer;transition:transform .55s var(--ease), box-shadow .55s var(--ease), max-height .7s var(--ease);overflow:hidden;max-height:126px}
-    .accordion.open{max-height:280px}
+    .accordion{border-radius:24px;padding:18px 18px 20px;cursor:default;overflow:visible;max-height:none}
+    .accordion.open{max-height:none}
     .accordion-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
     .accordion h3{font-size:1.14rem}
     .accordion p{color:rgba(255,255,255,.72);line-height:1.65}
@@ -287,6 +287,12 @@ body{overflow-y:auto!important}
 .hero-copy,.hero-media{display:block!important;opacity:1!important;transform:none!important;filter:none!important}
 .hero-main .hero-slide.active{opacity:1!important;visibility:visible!important}
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr!important}.hero-media{min-height:470px!important}}
+.hero-stack{display:block!important;height:100%}
+.hero-main{width:100%;height:100%;overflow:hidden}
+.hero-main .hero-slide{transition:transform .7s ease,opacity .7s ease;object-position:center}
+.accordion{max-height:none!important;overflow:visible!important;cursor:default!important}
+.accordion .arrow{display:none}
+@media(max-width:960px){.hero-media{min-height:520px!important}.hero-main{min-height:490px}}
 </style></head>
 <body>
   <div class="bg-orb"></div>
@@ -327,9 +333,9 @@ body{overflow-y:auto!important}
 <img class="hero-slide" src="concert.jpg" alt="Isa disfrutando un concierto" loading="lazy">
 <img class="hero-slide" src="travel_germany.jpg" alt="Isa en Alemania" loading="lazy">
 <img class="hero-slide" src="family_paris.jpg" alt="Isa y su familia en París" loading="lazy">
-<div class="hero-overlay"><span>ISA AIRWAYS ✦ 22</span><div id="slideCounter">01 / 08</div></div>
-<div class="sticker">✦ Boarding pass to celebration</div></div>
-          <div class="hero-side"><img src="hero_runway.jpg" alt="Isa en evento" loading="eager"></div>
+<div class="hero-overlay"><span>ISA AIRWAYS ✦ 22</span></div>
+</div>
+          
         </div>
       </div>
     </div>
@@ -490,7 +496,7 @@ body{overflow-y:auto!important}
         <div class="confirm-box reveal" id="confirmar">
           <label for="guestName">Nombre del invitado</label>
           <input type="text" id="guestName" placeholder="Escribe tu nombre" maxlength="75" autocomplete="name" required>
-          <div class="cta-row"><button class="btn primary" id="rsvpBtn" type="button">✓ Confirmar asistencia</button><a class="btn soft" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
+          <div class="cta-row"><a class="btn primary" id="rsvpBtn" href="https://wa.me/50431775286?text=Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Isa" target="_self">✓ Confirmar por WhatsApp</a><a class="btn soft" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
           <p class="confirm-help">Tu confirmación se abrirá en WhatsApp. Solo tendrás que pulsar Enviar.</p>
           <div id="confirmStatus" role="status" aria-live="polite"></div>
         </div>
@@ -531,16 +537,17 @@ body{overflow-y:auto!important}
 (function(){
   function initIsa(){
     const slides=Array.from(document.querySelectorAll('#heroCarousel .hero-slide'));
-    const counter=document.getElementById('slideCounter');
+
     if(slides.length>1){
       let index=0;
-      slides.forEach((el,i)=>el.classList.toggle('active',i===0));
+      slides.forEach((el,i)=>{el.classList.toggle('active',i===0);el.style.transform=i===0?'translateX(0)':'translateX(100%)';});
       if(window.isaCarouselTimer)clearInterval(window.isaCarouselTimer);
       window.isaCarouselTimer=setInterval(function(){
-        slides[index].classList.remove('active');
+        const previous=slides[index];
+        previous.classList.remove('active');previous.style.transform='translateX(-100%)';
         index=(index+1)%slides.length;
-        slides[index].classList.add('active');
-        if(counter)counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        const next=slides[index];next.style.transition='none';next.style.transform='translateX(100%)';next.offsetHeight;next.style.transition='transform .7s ease, opacity .7s ease';next.classList.add('active');next.style.transform='translateX(0)';
+
       },2000);
     }
   }
@@ -563,13 +570,14 @@ body{overflow-y:auto!important}
     },{threshold:.14, rootMargin:'0px 0px -40px 0px'});
     revealEls.forEach(el=>obs.observe(el));
 
-    $$('.accordion').forEach(card=>{
+    $('.accordion').forEach(card=>{
       const toggle=()=>card.classList.toggle('open');
       card.addEventListener('click', toggle);
       card.addEventListener('keydown', e=>{if(e.key==='Enter' || e.key===' '){e.preventDefault();toggle();}});
       card.tabIndex = 0;
     });
 
+    */
     const modal=document.getElementById('modal');
     const modalImg=document.getElementById('modalImg');
     const modalTitle=document.getElementById('modalTitle');
@@ -632,15 +640,15 @@ body{overflow-y:auto!important}
       setTimeout(()=>URL.revokeObjectURL(url),15000);
     }
     document.getElementById('calendarBtn').addEventListener('click', downloadCalendar);
-    document.getElementById('rsvpBtn').addEventListener('click', ()=>{
+    document.getElementById('rsvpBtn').addEventListener('click', (event)=>{
       const field=document.getElementById('guestName');
       const name=field.value.trim();
-      if(!name){field.focus();field.reportValidity();return;}
+      if(!name){event.preventDefault();field.focus();field.reportValidity();return;}
       const msg=`¡Hola! ✈️ Soy ${name}. Confirmo mi asistencia al cumpleaños 22 de Isa el viernes 4 de diciembre a las 7:00 p. m. en Torre Ónix. ¡Nos vemos! 🎉`;
       const waUrl='https://wa.me/50431775286?text='+encodeURIComponent(msg);
-      document.getElementById('confirmStatus').textContent='✓ Se preparó tu calendario. Ahora envía tu confirmación en WhatsApp.';
+      document.getElementById('rsvpBtn').href=waUrl;
       // La misma pestaña evita bloqueos del navegador y permite que el usuario pulse Enviar.
-      window.location.href=waUrl;
+
     });
     const music=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicToggle'), musicStatus=document.getElementById('musicStatus');
     music.volume=.65;
