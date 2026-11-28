@@ -228,7 +228,18 @@
       *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
       .reveal{opacity:1;transform:none;filter:none}
     }
-  </style>
+  
+/* Carrusel de portada: fotografías reales, cambio cada dos segundos */
+.hero-main{position:relative;min-height:560px;isolation:isolate;background:#20243a}
+.hero-main .hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.075);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform 2.25s cubic-bezier(.22,1,.36,1);z-index:0;pointer-events:none}
+.hero-main .hero-slide.active{opacity:1;transform:scale(1);z-index:1}
+.hero-main .hero-overlay{position:absolute;left:15px;top:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:3;color:white;text-shadow:0 2px 12px rgba(0,0,0,.65);font-size:.74rem;letter-spacing:.1em;font-weight:800}
+.hero-main .hero-overlay>span,.hero-main .hero-overlay>div{padding:8px 10px;border-radius:999px;background:rgba(17,21,42,.47);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px)}
+.hero-main .sticker{z-index:4}
+@media(max-width:960px){.hero-main{min-height:430px}}
+@media(max-width:600px){.hero-main{min-height:440px}}
+@media(prefers-reduced-motion:reduce){.hero-main .hero-slide{transition:none;transform:none}}
+</style>
 </head>
 <body>
   <div class="bg-orb"></div>
@@ -266,11 +277,22 @@
         <div class="cta-row">
           <a class="btn primary magnet" href="#confirmacion">✦ Confirmar asistencia</a>
           <a class="btn soft magnet" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">Ver ubicación</a>
+          <a class="btn primary magnet" href="#confirmar">✓ Confirmar por WhatsApp</a>
         </div>
       </div>
       <div class="hero-media reveal" style="transition-delay:120ms">
         <div class="hero-stack">
-          <div class="hero-main"><img src="hero_isa.jpg" alt="Isa" loading="eager"><div class="sticker">✦ Boarding pass to celebration</div></div>
+          <div class="hero-main" id="heroCarousel" aria-label="Carrusel de fotos de Isa, cambia cada dos segundos">
+<img class="hero-slide active" src="hero_isa.jpg" alt="Isa en un momento especial" fetchpriority="high">
+<img class="hero-slide" src="family_fun.jpg" alt="Isa y su familia" loading="lazy">
+<img class="hero-slide" src="travel_canada.jpg" alt="Isa viajando por Canadá" loading="lazy">
+<img class="hero-slide" src="adventure.jpg" alt="Isa haciendo rápel" loading="lazy">
+<img class="hero-slide" src="graduation.jpg" alt="Isa y su familia en graduación" loading="lazy">
+<img class="hero-slide" src="concert.jpg" alt="Isa disfrutando un concierto" loading="lazy">
+<img class="hero-slide" src="travel_germany.jpg" alt="Isa en Alemania" loading="lazy">
+<img class="hero-slide" src="family_paris.jpg" alt="Isa y su familia en París" loading="lazy">
+<div class="hero-overlay"><span>ISA AIRWAYS ✦ 22</span><div id="slideCounter">01 / 08</div></div>
+<div class="sticker">✦ Boarding pass to celebration</div></div>
           <div class="hero-side"><img src="hero_runway.jpg" alt="Isa en evento" loading="eager"></div>
         </div>
       </div>
@@ -312,7 +334,7 @@
     <section id="confirmacion">
       <div class="container">
         <div class="section-head reveal"><div><div class="eyebrow">Check-in de invitados</div><h2>Confirma tu abordaje</h2></div><p>Una celebración es aún mejor contigo. Al confirmar se preparará tu pase para el calendario y tu mensaje de WhatsApp.</p></div>
-        <div class="confirm-box reveal">
+        <div class="confirm-box reveal" id="confirmar">
           <label for="guestName">Nombre del invitado</label>
           <input type="text" id="guestName" placeholder="Escribe tu nombre" maxlength="75" autocomplete="name" required>
           <div class="cta-row"><button class="btn primary" id="rsvpBtn" type="button">✓ Confirmar asistencia</button><a class="btn soft" href="https://www.google.com/maps/search/?api=1&query=Torre+Onix+Tegucigalpa+Honduras" target="_blank" rel="noopener">📍 Ver ubicación</a></div>
@@ -474,7 +496,7 @@
     <button id="musicToggle" type="button" aria-label="Reproducir música">♫</button>
     <div><strong>Soundtrack de Isa</strong><small id="musicStatus">♪ Into the Sun · tocar para reproducir</small></div>
   </div>
-  <audio id="bgMusic" autoplay preload="auto" loop playsinline src="https://drive.google.com/uc?export=download&amp;id=1szU_JIPl9B7arjYbU7HS7xVHrqOmUQ6x"></audio>
+  <audio id="bgMusic" autoplay preload="auto" loop playsinline src="Into_the_Sun.mp3"></audio>
 
   <div class="modal" id="modal">
     <div class="modal-card">
@@ -609,9 +631,9 @@
       if(!music.paused){music.pause();musicBtn.textContent='♫';musicStatus.textContent='♪ Pausado';return;}
       musicStatus.textContent='♪ Conectando música...';
       try{await music.play(); musicBtn.textContent='Ⅱ';musicStatus.textContent='♪ Into the Sun · reproduciendo';}
-      catch(e){musicBtn.textContent='♫';musicStatus.textContent='Audio no disponible. Revisa acceso en Drive.';}
+      catch(e){musicBtn.textContent='♫';musicStatus.textContent='No se pudo reproducir el audio. Presiona para reintentar.';}
     });
-    music.addEventListener('error',()=>{musicBtn.textContent='♫';musicStatus.textContent='La pista necesita acceso público en Drive.';});
+    music.addEventListener('error',()=>{musicBtn.textContent='♫';musicStatus.textContent='No se pudo cargar la canción. Actualiza la página.';});
     function pulse(btn,msg){
       const old=btn.textContent; btn.textContent=msg; btn.animate([
         {transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(.97)'},{transform:'scale(1)'}
@@ -641,6 +663,18 @@
       p.style.transform=`scale(${.6+Math.random()})`;
       particles.appendChild(p);
     }
+
+    // Carrusel automático cada 2 segundos. No depende de Drive ni de servicios externos.
+    const carouselSlides=$('#heroCarousel .hero-slide');
+    let activeSlide=0;
+    function showNextSlide(){
+      if(carouselSlides.length<2)return;
+      carouselSlides[activeSlide].classList.remove('active');
+      activeSlide=(activeSlide+1)%carouselSlides.length;
+      carouselSlides[activeSlide].classList.add('active');
+      document.getElementById('slideCounter').textContent=String(activeSlide+1).padStart(2,'0')+' / '+String(carouselSlides.length).padStart(2,'0');
+    }
+    setInterval(()=>{if(!document.hidden)showNextSlide()},2000);
   </script>
 </body>
 </html>
