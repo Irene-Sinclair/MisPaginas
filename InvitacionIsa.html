@@ -462,12 +462,12 @@
       </div>
     </section>  </main>
 
-<div id="musicGate" role="dialog" aria-modal="true" aria-label="Entrar con música" style="display:none;position:fixed;inset:0;background:rgba(10,13,30,.92);z-index:9999;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(18px)">
+<div id="musicGate" role="dialog" aria-modal="true" aria-label="Abrir invitación" style="display:flex;position:fixed;inset:0;background:rgba(10,13,30,.92);z-index:9999;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(18px)">
   <div style="max-width:420px;width:100%;text-align:center;padding:36px 26px;border:1px solid rgba(216,178,110,.45);border-radius:30px;background:linear-gradient(145deg,#1e2444,#11152a);box-shadow:0 28px 65px rgba(0,0,0,.48)">
     <div style="font-size:3rem;margin-bottom:12px">🎶 ✈️</div>
     <h2 style="color:#f7d6e0;font-size:2.2rem;margin-bottom:12px">Bienvenidos a bordo</h2>
-    <p style="color:#eee2e6;line-height:1.65">Isa Airways tiene una canción especial para acompañarte en este viaje.</p>
-    <button id="startMusic" type="button" class="btn primary" style="width:100%;justify-content:center;margin-top:18px">♪ Entrar con música</button>
+    <p style="color:#eee2e6;line-height:1.65">Un viaje por los recuerdos de Isa está por comenzar.</p>
+    <button id="startMusic" type="button" class="btn primary" style="width:100%;justify-content:center;margin-top:18px">✦ Abrir invitación con música</button>
     <button id="skipMusic" type="button" style="background:none;border:0;color:#d8b26e;margin-top:20px;padding:12px;cursor:pointer">Continuar sin música</button>
   </div>
 </div>
@@ -599,8 +599,8 @@
       catch(err){musicBtn.textContent='♫';musicStatus.textContent='No se pudo reproducir el MP3. Comprueba que Into_the_Sun.mp3 esté en la misma carpeta.';}
     });
     document.getElementById('skipMusic').addEventListener('click',hideGate);
-    document.addEventListener('DOMContentLoaded',tryAutoMusic,{once:true});
-    window.addEventListener('pageshow',tryAutoMusic,{once:true});
+    document.addEventListener('DOMContentLoaded',()=>{if(!gateDismissed)showGate();},{once:true});
+    window.addEventListener('pageshow',()=>{if(!gateDismissed)showGate();},{once:true});
     
     musicBtn.addEventListener('click',async ()=>{
       if(!music.paused){music.pause();musicBtn.textContent='♫';musicStatus.textContent='♪ Pausado';return;}
@@ -640,7 +640,7 @@
     }
 
     // Carrusel automático cada 2 segundos. No depende de Drive ni de servicios externos.
-    const carouselSlides=$('#heroCarousel .hero-slide');
+    const carouselSlides=Array.from(document.querySelectorAll('#heroCarousel .hero-slide'));
     let activeSlide=0;
     function showNextSlide(){
       if(carouselSlides.length<2)return;
@@ -649,7 +649,7 @@
       carouselSlides[activeSlide].classList.add('active');
       document.getElementById('slideCounter').textContent=String(activeSlide+1).padStart(2,'0')+' / '+String(carouselSlides.length).padStart(2,'0');
     }
-    window.isaCarouselTimer=setInterval(showNextSlide,2000);
+    if(carouselSlides.length>1){window.isaCarouselTimer=setInterval(showNextSlide,2000);}
   </script>
 </body>
 </html>
