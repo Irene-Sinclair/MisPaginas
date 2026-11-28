@@ -621,7 +621,7 @@
       hideGate();
       musicStatus.textContent='♪ Iniciando música...';
       try{await music.play();musicBtn.textContent='Ⅱ';musicStatus.textContent='♪ Into the Sun · reproduciendo';}
-      catch(err){musicBtn.textContent='♫';musicStatus.textContent='No se pudo reproducir el audio desde Google Drive.';}
+      catch(err){musicBtn.textContent='♫';musicStatus.textContent='No se pudo reproducir el MP3. Comprueba que Into_the_Sun.mp3 esté en la misma carpeta.';}
     });
     document.getElementById('skipMusic').addEventListener('click',hideGate);
     document.addEventListener('DOMContentLoaded',tryAutoMusic,{once:true});
@@ -633,7 +633,7 @@
       try{await music.play(); musicBtn.textContent='Ⅱ';musicStatus.textContent='♪ Into the Sun · reproduciendo';}
       catch(e){musicBtn.textContent='♫';musicStatus.textContent='No se pudo reproducir el audio. Presiona para reintentar.';}
     });
-    music.addEventListener('error',()=>{musicBtn.textContent='♫';musicStatus.textContent='No se pudo cargar la canción. Actualiza la página.';});
+    music.addEventListener('error',()=>{musicBtn.textContent='♫';musicStatus.textContent='No se encontró Into_the_Sun.mp3 en la carpeta publicada.';});
     function pulse(btn,msg){
       const old=btn.textContent; btn.textContent=msg; btn.animate([
         {transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(.97)'},{transform:'scale(1)'}
