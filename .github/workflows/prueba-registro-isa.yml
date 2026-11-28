@@ -1,0 +1,13 @@
+name: Prueba única de registro Isa
+on:
+  push:
+    paths:
+      - '.github/workflows/prueba-registro-isa.yml'
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar confirmación de prueba
+        run: |
+          curl -sSL --max-time 25 -o /tmp/respuesta -w 'HTTP_STATUS=%{http_code}\n' -X POST 'https://script.google.com/macros/s/AKfycbyYDNIQqDTl273DOLcN1aSNecXmXA_L0wUMnHCcLvXEIGokkt9Mea6EDkNXu1w_G7mDJw/exec' --data-urlencode 'nombre=PRUEBA TECNICA ISA - ELIMINAR' --data-urlencode 'menu=Tacos del Hogar'
+          head -c 300 /tmp/respuesta
