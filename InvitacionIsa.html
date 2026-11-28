@@ -668,7 +668,7 @@ body{overflow-y:auto!important}
       const menu=document.getElementById('menuChoice');
       if(!menu.value){event.preventDefault();menu.focus();menu.reportValidity();return;}
       const msg=`¡Hola! 💗 Soy ${name}. Con mucho cariño confirmo que acompañaré a Isa en la celebración de sus 22 años. Qué alegría compartir este momento tan especial con la consentida de mamá y papá. ✈️🎂 Gracias por hacernos parte de un día tan bonito. Mi elección de menú es: *${menu.value}*. ¡Nos vemos el 4 de diciembre en Torre Ónix! 🥰`;
-      const RSVP_ENDPOINT=''; // Pegar aquí la URL /exec de Apps Script al habilitar el registro automático.
+      const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbyYDNIQqDTl273DOLcN1aSNecXmXA_L0wUMnHCcLvXEIGokkt9Mea6EDkNXu1w_G7mDJw/exec'; // Pegar aquí la URL /exec de Apps Script al habilitar el registro automático.
       if(RSVP_ENDPOINT){const data=new URLSearchParams({nombre:name,menu:menu.value});fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',body:data,keepalive:true}).catch(()=>{});}
       const waUrl='https://wa.me/50431775286?text='+encodeURIComponent(msg);
       event.preventDefault();
