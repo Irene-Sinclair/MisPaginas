@@ -1,6 +1,6 @@
 from pathlib import Path
 from PIL import Image, ImageOps
-import zipfile, io, re, subprocess
+import zipfile, io, re, subprocess, imageio_ffmpeg
 
 root=Path('Isa22Pelicula/media')
 root.mkdir(parents=True,exist_ok=True)
@@ -20,6 +20,6 @@ with zipfile.ZipFile('/tmp/isa/paises.zip') as countries_zip,zipfile.ZipFile('/t
     for src,dst in [('GERARDO CURANDO HERIDA.mp4','curando_herida.mp4'),('ISA LAS VEGAS.mp4','las_vegas.mp4')]:
         raw=root/('original_'+dst)
         raw.write_bytes(family_zip.read('CUMPLEANOS 22 NUEVAS/'+src))
-        subprocess.run(['ffmpeg','-y','-i',str(raw),'-t','9','-vf','scale=960:-2','-an','-c:v','libx264','-preset','veryfast','-crf','29','-movflags','+faststart',str(root/dst)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-y','-i',str(raw),'-t','9','-vf','scale=960:-2','-an','-c:v','libx264','-preset','veryfast','-crf','29','-movflags','+faststart',str(root/dst)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         raw.unlink()
 print('Listo:',len(list(root.iterdir())),'archivos multimedia')
