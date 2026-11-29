@@ -15,8 +15,8 @@ jobs:
           persist-credentials: true
       - name: Instalar herramientas
         run: |
-          python -m pip install --quiet gdown pillow
-          ffmpeg -version | head -1
+          python -m pip install --quiet gdown pillow imageio-ffmpeg
+          python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())'
       - name: Descargar fotografías originales desde Google Drive
         run: |
           mkdir -p /tmp/isa
