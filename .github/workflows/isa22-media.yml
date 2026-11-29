@@ -20,8 +20,8 @@ jobs:
       - name: Descargar fotografías originales desde Google Drive
         run: |
           mkdir -p /tmp/isa
-          gdown --fuzzy 'https://drive.google.com/file/d/1HUUyVZYBUpV5SZz_MnN0nWCi5Qcg_iVD/view' -O /tmp/isa/paises.zip
-          gdown --fuzzy 'https://drive.google.com/file/d/1uJpLeNyc6hPCoVWiTyAATHkifQNuoohS/view' -O /tmp/isa/familia.zip
+          gdown 'https://drive.google.com/file/d/1HUUyVZYBUpV5SZz_MnN0nWCi5Qcg_iVD/view' -O /tmp/isa/paises.zip
+          gdown 'https://drive.google.com/file/d/1uJpLeNyc6hPCoVWiTyAATHkifQNuoohS/view' -O /tmp/isa/familia.zip
           unzip -t /tmp/isa/paises.zip | tail -1
           unzip -t /tmp/isa/familia.zip | tail -1
       - name: Preparar 25 destinos y escenas familiares
