@@ -1,4 +1,4 @@
-name: Publicar fotos y videos de Isa 22 (Drive)
+name: Publicar película Isa 22 desde Drive
 on:
   push:
     paths:
